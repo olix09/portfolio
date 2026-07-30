@@ -54,3 +54,4 @@ server.log
 # Sandbox / temp
 /skills/
 /upload/
+.zscripts
