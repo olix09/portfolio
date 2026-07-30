@@ -2,13 +2,14 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Github, Linkedin, Mail, Send, Loader2 } from "lucide-react";
+import { Github, Linkedin, Mail, Send, Loader2, ArrowUpRight } from "lucide-react";
 import { toast } from "sonner";
 
 export default function Contact() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
   const [loading, setLoading] = useState(false);
+  const [focused, setFocused] = useState<string | null>(null);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -51,6 +52,19 @@ export default function Contact() {
       setLoading(false);
     }
   };
+
+  const contactLinks = [
+    { icon: Mail, label: "hello@example.com", href: "mailto:hello@example.com" },
+    { icon: Github, label: "github.com/olix09", href: "https://github.com/olix09", external: true },
+    { icon: Linkedin, label: "LinkedIn", href: "#" },
+  ];
+
+  const inputClass = (name: string) =>
+    `w-full text-sm bg-white/[0.03] border rounded-xl px-4 py-3 text-white placeholder:text-white/20 focus:outline-none transition-all duration-300 ${
+      focused === name
+        ? "border-white/25 bg-white/[0.05] shadow-[0_0_20px_rgba(255,255,255,0.03)]"
+        : "border-white/[0.08] hover:border-white/[0.15]"
+    }`;
 
   return (
     <section id="contact" className="py-24 lg:py-32">
@@ -97,8 +111,10 @@ export default function Contact() {
                   name="name"
                   value={form.name}
                   onChange={handleChange}
+                  onFocus={() => setFocused("name")}
+                  onBlur={() => setFocused(null)}
                   placeholder="Your name"
-                  className="w-full text-sm bg-white/[0.03] border border-white/[0.08] rounded-xl px-4 py-3 text-white placeholder:text-white/20 focus:outline-none focus:border-white/20 transition-colors"
+                  className={inputClass("name")}
                 />
               </div>
               <div>
@@ -114,8 +130,10 @@ export default function Contact() {
                   name="email"
                   value={form.email}
                   onChange={handleChange}
+                  onFocus={() => setFocused("email")}
+                  onBlur={() => setFocused(null)}
                   placeholder="your@email.com"
-                  className="w-full text-sm bg-white/[0.03] border border-white/[0.08] rounded-xl px-4 py-3 text-white placeholder:text-white/20 focus:outline-none focus:border-white/20 transition-colors"
+                  className={inputClass("email")}
                 />
               </div>
             </div>
@@ -133,8 +151,10 @@ export default function Contact() {
                 name="subject"
                 value={form.subject}
                 onChange={handleChange}
+                onFocus={() => setFocused("subject")}
+                onBlur={() => setFocused(null)}
                 placeholder="What's this about?"
-                className="w-full text-sm bg-white/[0.03] border border-white/[0.08] rounded-xl px-4 py-3 text-white placeholder:text-white/20 focus:outline-none focus:border-white/20 transition-colors"
+                className={inputClass("subject")}
               />
             </div>
 
@@ -150,16 +170,20 @@ export default function Contact() {
                 name="message"
                 value={form.message}
                 onChange={handleChange}
+                onFocus={() => setFocused("message")}
+                onBlur={() => setFocused(null)}
                 placeholder="Tell me about your project..."
                 rows={5}
-                className="w-full text-sm bg-white/[0.03] border border-white/[0.08] rounded-xl px-4 py-3 text-white placeholder:text-white/20 focus:outline-none focus:border-white/20 transition-colors resize-none"
+                className={`${inputClass("message")} resize-none`}
               />
             </div>
 
-            <button
+            <motion.button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center gap-2 text-sm font-medium px-6 py-2.5 rounded-full border border-white/20 text-white hover:bg-white hover:text-black transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+              whileHover={{ scale: 1.05, y: -1 }}
+              whileTap={{ scale: 0.95 }}
+              className="inline-flex items-center gap-2 text-sm font-medium px-6 py-2.5 rounded-full border border-white/20 text-white hover:bg-white hover:text-black transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:y-0"
             >
               {loading ? (
                 <>
@@ -172,7 +196,7 @@ export default function Contact() {
                   Send Message
                 </>
               )}
-            </button>
+            </motion.button>
           </motion.form>
 
           {/* Contact links */}
@@ -187,47 +211,39 @@ export default function Contact() {
                 Direct Links
               </p>
               <div className="space-y-3">
-                <a
-                  href="mailto:hello@example.com"
-                  className="flex items-center gap-3 text-sm text-white/50 hover:text-white transition-colors group"
-                >
-                  <span className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center group-hover:border-white/20 transition-colors">
-                    <Mail size={16} className="text-white/40" />
-                  </span>
-                  <span>hello@example.com</span>
-                </a>
-
-                <a
-                  href="https://github.com/olix09"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-sm text-white/50 hover:text-white transition-colors group"
-                >
-                  <span className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center group-hover:border-white/20 transition-colors">
-                    <Github size={16} className="text-white/40" />
-                  </span>
-                  <span>github.com/olix09</span>
-                </a>
-
-                <a
-                  href="#"
-                  className="flex items-center gap-3 text-sm text-white/50 hover:text-white transition-colors group"
-                >
-                  <span className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center group-hover:border-white/20 transition-colors">
-                    <Linkedin size={16} className="text-white/40" />
-                  </span>
-                  <span>LinkedIn</span>
-                </a>
+                {contactLinks.map((link) => {
+                  const Icon = link.icon;
+                  return (
+                    <motion.a
+                      key={link.label}
+                      href={link.href}
+                      target={link.external ? "_blank" : undefined}
+                      rel={link.external ? "noopener noreferrer" : undefined}
+                      whileHover={{ x: 4 }}
+                      transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                      className="flex items-center gap-3 text-sm text-white/50 hover:text-white transition-colors group"
+                    >
+                      <span className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center group-hover:border-white/20 group-hover:bg-white/[0.08] transition-all duration-300">
+                        <Icon size={16} className="text-white/40 group-hover:text-white/70 transition-colors duration-300" />
+                      </span>
+                      <span className="flex-1">{link.label}</span>
+                      <ArrowUpRight size={14} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300" />
+                    </motion.a>
+                  );
+                })}
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.05]">
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.05] hover:border-white/[0.12] transition-all duration-300"
+            >
               <p className="text-sm text-white/60 leading-relaxed">
                 I&apos;m currently open to new opportunities and collaborations.
                 Whether you have a project idea or just want to say hi, feel
                 free to reach out!
               </p>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>

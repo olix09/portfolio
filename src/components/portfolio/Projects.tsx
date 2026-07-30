@@ -1,8 +1,8 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";
-import { Github, ExternalLink } from "lucide-react";
+import { Github, ExternalLink, ChevronDown } from "lucide-react";
 
 const projects = [
   {
@@ -51,20 +51,51 @@ function ProjectCard({
       initial={{ opacity: 0, y: 30 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay: index * 0.15 }}
-      className="group rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-white/[0.12] overflow-hidden transition-all duration-300"
+      whileHover={{ y: -6, transition: { duration: 0.25 } }}
+      className="group rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-white/[0.15] overflow-hidden transition-all duration-300 relative"
     >
+      {/* Hover glow */}
+      <div className="absolute inset-0 bg-gradient-to-t from-white/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
       {/* Placeholder image area */}
-      <div className="h-44 bg-gradient-to-br from-white/[0.04] to-white/[0.01] flex items-center justify-center border-b border-white/[0.04]">
-        <span className="text-xs text-white/20 tracking-widest uppercase">
+      <div className="relative h-44 bg-gradient-to-br from-white/[0.04] to-white/[0.01] flex items-center justify-center border-b border-white/[0.04] overflow-hidden">
+        <motion.div
+          whileHover={{ scale: 1.05 }}
+          transition={{ duration: 0.5 }}
+          className="text-xs text-white/20 tracking-widest uppercase"
+        >
           Project Preview
-        </span>
+        </motion.div>
+        {/* Hover overlay with links */}
+        <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-3">
+          <motion.a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            initial={{ opacity: 0, y: 10 }}
+            whileHover={{ scale: 1.1 }}
+            className="opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 delay-75 w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black"
+          >
+            <Github size={16} />
+          </motion.a>
+          <motion.a
+            href={project.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            initial={{ opacity: 0, y: 10 }}
+            whileHover={{ scale: 1.1 }}
+            className="opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 delay-150 w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black"
+          >
+            <ExternalLink size={16} />
+          </motion.a>
+        </div>
       </div>
 
-      <div className="p-6">
-        <h3 className="text-base font-semibold text-white mb-2 tracking-tight">
+      <div className="p-6 relative z-10">
+        <h3 className="text-base font-semibold text-white mb-2 tracking-tight group-hover:text-white transition-colors">
           {project.title}
         </h3>
-        <p className="text-sm text-white/40 leading-relaxed mb-4">
+        <p className="text-sm text-white/40 leading-relaxed mb-4 group-hover:text-white/50 transition-colors duration-300">
           {project.description}
         </p>
 
@@ -73,56 +104,74 @@ function ProjectCard({
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="text-xs px-3 py-1 rounded-full bg-white/[0.05] text-white/50"
+              className="text-xs px-3 py-1 rounded-full bg-white/[0.05] text-white/50 group-hover:bg-white/[0.1] group-hover:text-white/70 transition-all duration-300"
             >
               {tech}
             </span>
           ))}
         </div>
 
-        {/* Key Features - expandable on mobile */}
-        <div className="mb-4">
+        {/* Key Features */}
+        <div className="mb-2">
           <button
             onClick={() => setExpanded(!expanded)}
-            className="text-xs text-white/30 hover:text-white/60 transition-colors"
+            className="inline-flex items-center gap-1 text-xs text-white/30 hover:text-white/60 transition-colors group/btn"
           >
             {expanded ? "Hide Features" : "View Features"}
+            <motion.span
+              animate={{ rotate: expanded ? 180 : 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              <ChevronDown size={12} />
+            </motion.span>
           </button>
-          {expanded && (
-            <ul className="mt-2 space-y-1">
-              {project.features.map((feature) => (
-                <li
-                  key={feature}
-                  className="text-xs text-white/40 flex items-center gap-2"
-                >
-                  <span className="w-1 h-1 rounded-full bg-white/20" />
-                  {feature}
-                </li>
-              ))}
-            </ul>
-          )}
+          <AnimatePresence>
+            {expanded && (
+              <motion.ul
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.2 }}
+                className="mt-2 space-y-1.5 overflow-hidden"
+              >
+                {project.features.map((feature) => (
+                  <motion.li
+                    key={feature}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    className="text-xs text-white/40 flex items-center gap-2"
+                  >
+                    <span className="w-1 h-1 rounded-full bg-white/30" />
+                    {feature}
+                  </motion.li>
+                ))}
+              </motion.ul>
+            )}
+          </AnimatePresence>
         </div>
 
-        {/* Links */}
+        {/* Links - visible below fold */}
         <div className="flex items-center gap-3 pt-3 border-t border-white/[0.04]">
-          <a
+          <motion.a
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
+            whileHover={{ x: 2 }}
             className="inline-flex items-center gap-1.5 text-xs text-white/40 hover:text-white transition-colors"
           >
             <Github size={14} />
             Code
-          </a>
-          <a
+          </motion.a>
+          <motion.a
             href={project.live}
             target="_blank"
             rel="noopener noreferrer"
+            whileHover={{ x: 2 }}
             className="inline-flex items-center gap-1.5 text-xs text-white/40 hover:text-white transition-colors"
           >
             <ExternalLink size={14} />
             Live Demo
-          </a>
+          </motion.a>
         </div>
       </div>
     </motion.div>

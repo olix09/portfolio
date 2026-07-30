@@ -49,31 +49,38 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.nav
+      <motion.header
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-black/70 backdrop-blur-xl border border-white/10 shadow-lg shadow-black/20"
-            : "bg-black/40 backdrop-blur-md border border-white/5"
-        } rounded-full px-2 py-1.5`}
+        className="fixed top-0 left-0 right-0 z-50"
       >
-        <div className="flex items-center gap-1">
-          {/* Logo */}
-          <a
+        <div className="flex items-center justify-between max-w-7xl mx-auto px-6 lg:px-16 py-4">
+          {/* Logo - left side */}
+          <motion.a
             href="#home"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick("#home");
             }}
-            className="text-sm font-bold text-white px-3 py-1.5 tracking-tight"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="text-lg font-bold text-white tracking-tight relative z-50"
           >
-            OA<span className="text-white/40">.</span>
-          </a>
+            OA<span className="text-white/30">.</span>
+          </motion.a>
 
-          {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-0.5">
+          {/* Desktop nav pill - right side */}
+          <motion.nav
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.4, delay: 0.2 }}
+            className={`hidden md:flex items-center gap-1 rounded-full px-2 py-1.5 transition-all duration-300 ${
+              scrolled
+                ? "bg-black/70 backdrop-blur-xl border border-white/10 shadow-lg shadow-black/20"
+                : "bg-black/40 backdrop-blur-md border border-white/5"
+            }`}
+          >
             {navItems.map((item) => {
               const isActive = activeSection === item.href.slice(1);
               return (
@@ -105,30 +112,32 @@ export default function Navbar() {
                 </a>
               );
             })}
-          </div>
 
-          {/* CTA */}
-          <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick("#contact");
-            }}
-            className="hidden md:inline-flex text-xs font-medium px-4 py-1.5 rounded-full border border-white/20 text-white hover:bg-white hover:text-black transition-all duration-300 ml-2"
-          >
-            Let&apos;s Talk
-          </a>
+            {/* CTA */}
+            <motion.a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick("#contact");
+              }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="text-xs font-medium px-4 py-1.5 rounded-full border border-white/20 text-white hover:bg-white hover:text-black transition-all duration-300 ml-2"
+            >
+              Let&apos;s Talk
+            </motion.a>
+          </motion.nav>
 
           {/* Mobile toggle */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden p-2 text-white/70 hover:text-white"
+            className="md:hidden relative z-50 p-2 text-white/70 hover:text-white transition-colors"
             aria-label="Toggle menu"
           >
-            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
-      </motion.nav>
+      </motion.header>
 
       {/* Mobile menu */}
       <AnimatePresence>
@@ -144,13 +153,14 @@ export default function Navbar() {
               {navItems.map((item) => {
                 const isActive = activeSection === item.href.slice(1);
                 return (
-                  <a
+                  <motion.a
                     key={item.href}
                     href={item.href}
                     onClick={(e) => {
                       e.preventDefault();
                       handleNavClick(item.href);
                     }}
+                    whileTap={{ scale: 0.97 }}
                     className={`text-sm px-4 py-2.5 rounded-xl transition-colors ${
                       isActive
                         ? "bg-white/10 text-white"
@@ -158,19 +168,20 @@ export default function Navbar() {
                     }`}
                   >
                     {item.label}
-                  </a>
+                  </motion.a>
                 );
               })}
-              <a
+              <motion.a
                 href="#contact"
                 onClick={(e) => {
                   e.preventDefault();
                   handleNavClick("#contact");
                 }}
+                whileTap={{ scale: 0.97 }}
                 className="mt-2 text-sm font-medium text-center px-4 py-2.5 rounded-full border border-white/20 text-white hover:bg-white hover:text-black transition-all"
               >
                 Let&apos;s Talk
-              </a>
+              </motion.a>
             </div>
           </motion.div>
         )}

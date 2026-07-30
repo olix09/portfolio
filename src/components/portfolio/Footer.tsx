@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { Github, Linkedin } from "lucide-react";
 
 export default function Footer() {
@@ -14,22 +15,26 @@ export default function Footer() {
           </p>
 
           <div className="flex items-center gap-4">
-            <a
+            <motion.a
               href="https://github.com/olix09"
               target="_blank"
               rel="noopener noreferrer"
+              whileHover={{ scale: 1.2, y: -2 }}
+              whileTap={{ scale: 0.9 }}
               className="text-white/20 hover:text-white/60 transition-colors"
               aria-label="GitHub"
             >
               <Github size={16} />
-            </a>
-            <a
+            </motion.a>
+            <motion.a
               href="#"
+              whileHover={{ scale: 1.2, y: -2 }}
+              whileTap={{ scale: 0.9 }}
               className="text-white/20 hover:text-white/60 transition-colors"
               aria-label="LinkedIn"
             >
               <Linkedin size={16} />
-            </a>
+            </motion.a>
           </div>
         </div>
       </div>

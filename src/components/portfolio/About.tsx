@@ -45,17 +45,25 @@ function ProcessStep({
       initial={{ opacity: 0, y: 20 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
-      className="p-5 rounded-2xl bg-white/[0.03] border border-white/[0.06]"
+      whileHover={{ y: -4, transition: { duration: 0.25 } }}
+      className="p-5 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-white/[0.12] transition-all duration-300 group relative overflow-hidden"
     >
-      <span className="text-2xl font-bold text-white/10 mb-3 block">
-        {step.number}
-      </span>
-      <h4 className="text-sm font-semibold text-white mb-2">
-        {step.title}
-      </h4>
-      <p className="text-xs text-white/40 leading-relaxed">
-        {step.description}
-      </p>
+      {/* Hover glow */}
+      <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
+      <div className="relative z-10">
+        <motion.span
+          whileHover={{ scale: 1.2 }}
+          className="text-2xl font-bold text-white/10 mb-3 block group-hover:text-white/20 transition-colors duration-300"
+        >
+          {step.number}
+        </motion.span>
+        <h4 className="text-sm font-semibold text-white mb-2">
+          {step.title}
+        </h4>
+        <p className="text-xs text-white/40 leading-relaxed group-hover:text-white/50 transition-colors duration-300">
+          {step.description}
+        </p>
+      </div>
     </motion.div>
   );
 }
@@ -76,14 +84,19 @@ function StatCard({
       initial={{ opacity: 0, y: 20 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay: 0.1 + index * 0.1 }}
-      className="text-center py-8 rounded-2xl bg-white/[0.02] border border-white/[0.05]"
+      whileHover={{ scale: 1.04, transition: { duration: 0.25 } }}
+      className="text-center py-8 rounded-2xl bg-white/[0.02] border border-white/[0.05] hover:border-white/[0.15] transition-all duration-300 group relative overflow-hidden"
     >
-      <span className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white block mb-2">
-        {stat.value}
-      </span>
-      <span className="text-xs sm:text-sm text-white/30">
-        {stat.label}
-      </span>
+      {/* Hover radial glow */}
+      <div className="absolute inset-0 bg-gradient-to-t from-white/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
+      <div className="relative z-10">
+        <span className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white block mb-2 group-hover:scale-110 transition-transform duration-300 inline-block">
+          {stat.value}
+        </span>
+        <span className="text-xs sm:text-sm text-white/30 group-hover:text-white/50 transition-colors duration-300">
+          {stat.label}
+        </span>
+      </div>
     </motion.div>
   );
 }
