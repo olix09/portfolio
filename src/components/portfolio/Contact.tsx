@@ -75,7 +75,7 @@ export default function Contact() {
         </motion.div>
 
         <div className="grid lg:grid-cols-5 gap-12 lg:gap-16">
-          {/* Contact form */
+          {/* Contact form */}
           <motion.form
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
