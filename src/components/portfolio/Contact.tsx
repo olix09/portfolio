@@ -53,10 +53,19 @@ export default function Contact() {
     }
   };
 
+  /*
+    PLACEHOLDER: Contact Links
+    ===========================
+    Update the array below with your real contact information:
+    - Email: Replace "hello@example.com" with your actual email
+    - LinkedIn: Replace href="#" with your LinkedIn profile URL
+    - GitHub: Already set to https://github.com/olix09
+    - To add/remove links, simply add or remove objects from the array.
+  */
   const contactLinks = [
-    { icon: Mail, label: "hello@example.com", href: "mailto:hello@example.com" },
+    { icon: Mail, label: "hello@example.com", href: "mailto:hello@example.com" }, // PLACEHOLDER: Replace with your email
     { icon: Github, label: "github.com/olix09", href: "https://github.com/olix09", external: true },
-    { icon: Linkedin, label: "LinkedIn", href: "#" },
+    { icon: Linkedin, label: "LinkedIn", href: "#" }, // PLACEHOLDER: Replace with your LinkedIn URL, e.g. "https://linkedin.com/in/oli-alemayehu"
   ];
 
   const inputClass = (name: string) =>
@@ -89,6 +98,30 @@ export default function Contact() {
         </motion.div>
 
         <div className="grid lg:grid-cols-5 gap-12 lg:gap-16">
+          {/*
+            CONTACT FORM BACKEND
+            =========================
+            The form currently POSTs to /api/contact (see src/app/api/contact/route.ts).
+            Right now it only logs to the console.
+
+            To make it actually send emails, choose one of these approaches:
+
+            Option A — Email service (e.g., Resend, SendGrid):
+              1. Install the service SDK: `bun add resend`
+              2. Add your API key to .env: RESEND_API_KEY=re_xxxxx
+              3. In /src/app/api/contact/route.ts, replace the console.log with:
+                 const resend = new Resend(process.env.RESEND_API_KEY);
+                 await resend.emails.send({ from, to, subject, html });
+
+            Option B — Save to database:
+              1. Add a ContactMessage model to prisma/schema.prisma
+              2. Run `bun run db:push`
+              3. In the API route, use `await db.contactMessage.create({ data: { name, email, subject, message } })`
+
+            Option C — Third-party form service (e.g., Formspree, Getform):
+              1. Sign up and get a form endpoint URL
+              2. Replace the fetch URL in handleSubmit with that endpoint
+          */}
           {/* Contact form */}
           <motion.form
             initial={{ opacity: 0, y: 20 }}

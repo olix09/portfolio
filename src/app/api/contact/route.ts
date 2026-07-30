@@ -34,7 +34,33 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // In production, you'd send an email, save to DB, or integrate with a service
+    /*
+     * PLACEHOLDER: Contact Form Handler
+     * ==================================
+     * Currently just logs submissions to the console.
+     * Replace the console.log below with one of these options:
+     *
+     * Option A — Send email via Resend:
+     *   import Resend from 'resend';
+     *   const resend = new Resend(process.env.RESEND_API_KEY);
+     *   await resend.emails.send({
+     *     from: 'Portfolio <onboarding@resend.dev>',
+     *     to: 'your-email@example.com',
+     *     subject: `Portfolio Contact: ${subject}`,
+     *     html: `<p><strong>Name:</strong> ${name}</p><p><strong>Email:</strong> ${email}</p><p>${message}</p>`,
+     *   });
+     *
+     * Option B — Save to database via Prisma:
+     *   import { db } from '@/lib/db';
+     *   await db.contactMessage.create({ data: { name, email, subject, message } });
+     *
+     * Option C — Forward to third-party service:
+     *   const res = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+     *     method: 'POST',
+     *     headers: { 'Content-Type': 'application/json' },
+     *     body: JSON.stringify({ name, email, subject, message }),
+     *   });
+     */
     console.log("Contact form submission:", { name, email, subject, message });
 
     return NextResponse.json(

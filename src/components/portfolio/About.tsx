@@ -51,12 +51,9 @@ function ProcessStep({
       {/* Hover glow */}
       <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
       <div className="relative z-10">
-        <motion.span
-          whileHover={{ scale: 1.2 }}
-          className="text-2xl font-bold text-white/10 mb-3 block group-hover:text-white/20 transition-colors duration-300"
-        >
+        <span className="text-2xl font-bold text-white/10 mb-3 block group-hover:text-white/20 transition-colors duration-300">
           {step.number}
-        </motion.span>
+        </span>
         <h4 className="text-sm font-semibold text-white mb-2">
           {step.title}
         </h4>

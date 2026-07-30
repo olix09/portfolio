@@ -93,8 +93,17 @@ export default function Hero() {
                 />
               </motion.a>
 
+              {/*
+                PLACEHOLDER: Download CV Button
+                ================================
+                Currently links to "/" (homepage). To make it download your CV:
+                1. Place your CV file in /public/ (e.g., /public/oli-alemayehu-cv.pdf)
+                2. Change the href below to "/oli-alemayehu-cv.pdf"
+                3. Add `download` attribute: <a href="/oli-alemayehu-cv.pdf" download>
+              */}
               <motion.a
-                href="/"
+                href="/" // PLACEHOLDER: Replace with your CV file path, e.g. "/oli-alemayehu-cv.pdf"
+                // download  // PLACEHOLDER: Uncomment this attribute to trigger download
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
                 className="inline-flex items-center gap-2 text-sm font-medium px-6 py-2.5 rounded-full text-white/50 hover:text-white hover:bg-white/[0.05] transition-all duration-300"
@@ -120,8 +129,11 @@ export default function Hero() {
               >
                 <Github size={20} />
               </motion.a>
+              {/* PLACEHOLDER: LinkedIn — Replace href="#" with your LinkedIn profile URL */}
               <motion.a
-                href="#"
+                href="#" // PLACEHOLDER: Replace with your LinkedIn URL, e.g. "https://linkedin.com/in/oli-alemayehu"
+                target="_blank"
+                rel="noopener noreferrer"
                 whileHover={{ scale: 1.2, y: -2 }}
                 whileTap={{ scale: 0.9 }}
                 className="text-white/30 hover:text-white transition-colors duration-200"
@@ -150,9 +162,18 @@ export default function Hero() {
                 animate={{ scale: [0.95, 1.05, 0.95] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
               />
-              <div className="relative w-56 h-72 sm:w-64 sm:h-80 md:w-72 md:h-[22rem] lg:w-80 lg:h-[28rem] rounded-3xl overflow-hidden border border-white/10 group">
+              {/*
+                PLACEHOLDER: Profile Photo
+                ==========================
+                Replace "/images/profile.png" with your actual photo path.
+                1. Place your photo in /public/images/profile.png (or any filename)
+                2. Update the `src` prop below to match your file path
+                3. Supported formats: .png, .jpg, .webp
+                Example: src="/images/my-photo.jpg"
+              */}
+              <div className="relative w-56 h-72 sm:w-64 sm:h-80 md:w-72 md:h-[22rem] lg:w-80 lg:h-[28rem] rounded-3xl overflow-hidden group">
                 <Image
-                  src="/images/profile.png"
+                  src="/images/profile.png" // PLACEHOLDER: Replace with your actual photo path
                   alt="Oli Alemayehu"
                   fill
                   className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
@@ -160,8 +181,6 @@ export default function Hero() {
                 />
                 {/* Overlay gradient */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                {/* Hover border glow */}
-                <div className="absolute inset-0 rounded-3xl border border-white/0 group-hover:border-white/20 transition-all duration-500" />
               </div>
             </motion.div>
           </motion.div>

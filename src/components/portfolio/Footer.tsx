@@ -27,7 +27,9 @@ export default function Footer() {
               <Github size={16} />
             </motion.a>
             <motion.a
-              href="#"
+              href="#" // PLACEHOLDER: Replace with your LinkedIn URL
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.2, y: -2 }}
               whileTap={{ scale: 0.9 }}
               className="text-white/20 hover:text-white/60 transition-colors"

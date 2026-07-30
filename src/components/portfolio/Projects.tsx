@@ -4,33 +4,46 @@ import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";
 import { Github, ExternalLink, ChevronDown } from "lucide-react";
 
+/*
+  PLACEHOLDER: Project Data
+  ========================
+  Replace each object below with your real project information.
+  To add a project image:
+    1. Place screenshot in /public/images/projects/ (create the folder if needed)
+    2. Set `image` to the path, e.g. "/images/projects/ecommerce.png"
+    3. In the ProjectCard component below, replace the "Project Preview"
+       placeholder div with an <Image> component using project.image
+
+  To add/remove projects, simply add or remove objects from this array.
+  The grid will automatically adjust.
+*/
 const projects = [
   {
-    title: "Project Title",
+    title: "Project Title", // PLACEHOLDER: e.g. "E-Commerce Platform"
     description: "A brief description of the project and the problem it solves. Showcase your skills and the technologies used.",
-    image: null,
+    image: null, // PLACEHOLDER: Set to image path like "/images/projects/my-project.png"
     technologies: ["React", "Node.js", "PostgreSQL"],
-    github: "https://github.com/olix09",
-    live: "#",
-    features: ["Feature One", "Feature Two", "Feature Three"],
+    github: "https://github.com/olix09", // PLACEHOLDER: Replace with project-specific repo URL
+    live: "#", // PLACEHOLDER: Replace with live demo URL, e.g. "https://myproject.com"
+    features: ["Feature One", "Feature Two", "Feature Three"], // PLACEHOLDER: List real key features
   },
   {
-    title: "Project Title",
+    title: "Project Title", // PLACEHOLDER: e.g. "Task Management App"
     description: "A brief description of the project and the problem it solves. Showcase your skills and the technologies used.",
-    image: null,
+    image: null, // PLACEHOLDER: Set to image path
     technologies: ["Next.js", "TypeScript", "MongoDB"],
-    github: "https://github.com/olix09",
-    live: "#",
-    features: ["Feature One", "Feature Two", "Feature Three"],
+    github: "https://github.com/olix09", // PLACEHOLDER: Replace with project-specific repo URL
+    live: "#", // PLACEHOLDER: Replace with live demo URL
+    features: ["Feature One", "Feature Two", "Feature Three"], // PLACEHOLDER: List real key features
   },
   {
-    title: "Project Title",
+    title: "Project Title", // PLACEHOLDER: e.g. "Portfolio Generator"
     description: "A brief description of the project and the problem it solves. Showcase your skills and the technologies used.",
-    image: null,
+    image: null, // PLACEHOLDER: Set to image path
     technologies: ["Django", "Python", "Firebase"],
-    github: "https://github.com/olix09",
-    live: "#",
-    features: ["Feature One", "Feature Two", "Feature Three"],
+    github: "https://github.com/olix09", // PLACEHOLDER: Replace with project-specific repo URL
+    live: "#", // PLACEHOLDER: Replace with live demo URL
+    features: ["Feature One", "Feature Two", "Feature Three"], // PLACEHOLDER: List real key features
   },
 ];
 
@@ -57,8 +70,25 @@ function ProjectCard({
       {/* Hover glow */}
       <div className="absolute inset-0 bg-gradient-to-t from-white/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-      {/* Placeholder image area */}
+      {/*
+        PLACEHOLDER: Project Image Area
+        ===============================
+        Currently shows a gray placeholder. To show a real screenshot:
+        1. Uncomment the <Image> block below
+        2. Delete the placeholder <motion.div> that says "Project Preview"
+        3. Make sure project.image is set in the data above
+      */}
       <div className="relative h-44 bg-gradient-to-br from-white/[0.04] to-white/[0.01] flex items-center justify-center border-b border-white/[0.04] overflow-hidden">
+        {/* PLACEHOLDER: Uncomment this block and delete the placeholder div below to show project screenshots:
+        {project.image && (
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            className="object-cover"
+          />
+        )}
+        */}
         <motion.div
           whileHover={{ scale: 1.05 }}
           transition={{ duration: 0.5 }}
