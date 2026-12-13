@@ -26,21 +26,31 @@ if (!fs.existsSync(dbDir)) {
   console.log('Created db/ directory');
 }
 
-// Step 3: Run prisma db push to set up the database
-try {
-  execSync('npx prisma db push --accept-data-loss 2>&1', {
-    cwd: root,
-    stdio: 'pipe',
-  });
-  console.log('Database ready');
-} catch (err) {
-  // Prisma output is in stderr for this command — check if it's just a warning
-  const output = (err.stdout || '') + (err.stderr || '');
-  // db push outputs to stderr even on success in some versions
-  if (output.includes('The database is already in sync') || output.includes('Your database is now in sync')) {
+// Step 3: On Vercel build containers, generate Prisma client without touching SQLite
+if (process.env.VERCEL) {
+  try {
+    execSync('npx prisma generate', { cwd: root, stdio: 'inherit' });
+    console.log('Prisma client generated for Vercel');
+  } catch (err) {
+    console.log('Prisma generate note:', err.message);
+  }
+} else {
+  // Run prisma db push to set up the local SQLite database
+  try {
+    execSync('npx prisma db push --accept-data-loss 2>&1', {
+      cwd: root,
+      stdio: 'pipe',
+    });
     console.log('Database ready');
-  } else {
-    console.log('Database setup note: ' + output.split('\n').pop().trim());
+  } catch (err) {
+    // Prisma output is in stderr for this command — check if it's just a warning
+    const output = (err.stdout || '') + (err.stderr || '');
+    // db push outputs to stderr even on success in some versions
+    if (output.includes('The database is already in sync') || output.includes('Your database is now in sync')) {
+      console.log('Database ready');
+    } else {
+      console.log('Database setup note: ' + output.split('\n').pop().trim());
+    }
   }
 }
 

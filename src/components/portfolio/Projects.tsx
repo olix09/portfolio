@@ -1,248 +1,420 @@
 "use client";
 
-import { motion, useInView, AnimatePresence } from "framer-motion";
-import { useRef, useState } from "react";
-import { Github, ExternalLink, ChevronDown } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { Github, ExternalLink, Maximize2, X, ArrowRight, Lock } from "lucide-react";
+import { projects, type ProjectItem } from "@/data/portfolio";
 
-/*
-  PLACEHOLDER: Project Data
-  ========================
-  Replace each object below with your real project information.
-  To add a project image:
-    1. Place screenshot in /public/images/projects/ (create the folder if needed)
-    2. Set `image` to the path, e.g. "/images/projects/ecommerce.png"
-    3. In the ProjectCard component below, replace the "Project Preview"
-       placeholder div with an <Image> component using project.image
+function ProjectSchematic({ variant }: { variant: ProjectItem["schematic"] }) {
+  if (variant === "erp") {
+    return (
+      <svg
+        viewBox="0 0 400 220"
+        className="w-full h-full text-white/25 group-hover:text-white/40 transition-colors duration-300"
+        fill="none"
+        aria-hidden="true"
+      >
+        <rect x="24" y="24" width="352" height="172" stroke="currentColor" strokeWidth="1" />
+        <line x1="92" y1="24" x2="92" y2="196" stroke="currentColor" strokeWidth="1" />
+        <line x1="92" y1="56" x2="376" y2="56" stroke="currentColor" strokeWidth="1" />
+        <rect x="38" y="38" width="40" height="8" stroke="currentColor" strokeWidth="1" />
+        <rect x="38" y="64" width="40" height="8" stroke="currentColor" strokeWidth="1" />
+        <rect x="38" y="82" width="40" height="8" stroke="currentColor" strokeWidth="1" />
+        <rect x="108" y="72" width="76" height="44" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeWidth="1" />
+        <rect x="196" y="72" width="76" height="44" stroke="currentColor" strokeWidth="1" />
+        <rect x="284" y="72" width="76" height="44" stroke="currentColor" strokeWidth="1" />
+        <rect x="108" y="128" width="252" height="52" stroke="currentColor" strokeWidth="1" />
+        <line x1="108" y1="146" x2="360" y2="146" stroke="currentColor" strokeWidth="1" />
+      </svg>
+    );
+  }
 
-  To add/remove projects, simply add or remove objects from this array.
-  The grid will automatically adjust.
-*/
-const projects = [
-  {
-    title: "Project Title", // PLACEHOLDER: e.g. "E-Commerce Platform"
-    description: "A brief description of the project and the problem it solves. Showcase your skills and the technologies used.",
-    image: null, // PLACEHOLDER: Set to image path like "/images/projects/my-project.png"
-    technologies: ["React", "Node.js", "PostgreSQL"],
-    github: "https://github.com/olix09", // PLACEHOLDER: Replace with project-specific repo URL
-    live: "#", // PLACEHOLDER: Replace with live demo URL, e.g. "https://myproject.com"
-    features: ["Feature One", "Feature Two", "Feature Three"], // PLACEHOLDER: List real key features
-  },
-  {
-    title: "Project Title", // PLACEHOLDER: e.g. "Task Management App"
-    description: "A brief description of the project and the problem it solves. Showcase your skills and the technologies used.",
-    image: null, // PLACEHOLDER: Set to image path
-    technologies: ["Next.js", "TypeScript", "MongoDB"],
-    github: "https://github.com/olix09", // PLACEHOLDER: Replace with project-specific repo URL
-    live: "#", // PLACEHOLDER: Replace with live demo URL
-    features: ["Feature One", "Feature Two", "Feature Three"], // PLACEHOLDER: List real key features
-  },
-  {
-    title: "Project Title", // PLACEHOLDER: e.g. "Portfolio Generator"
-    description: "A brief description of the project and the problem it solves. Showcase your skills and the technologies used.",
-    image: null, // PLACEHOLDER: Set to image path
-    technologies: ["Django", "Python", "Firebase"],
-    github: "https://github.com/olix09", // PLACEHOLDER: Replace with project-specific repo URL
-    live: "#", // PLACEHOLDER: Replace with live demo URL
-    features: ["Feature One", "Feature Two", "Feature Three"], // PLACEHOLDER: List real key features
-  },
-];
+  if (variant === "saas") {
+    return (
+      <svg
+        viewBox="0 0 400 220"
+        className="w-full h-full text-white/25 group-hover:text-white/40 transition-colors duration-300"
+        fill="none"
+        aria-hidden="true"
+      >
+        <rect x="24" y="24" width="352" height="172" stroke="currentColor" strokeWidth="1" />
+        <rect x="44" y="76" width="84" height="68" stroke="currentColor" strokeWidth="1" />
+        <rect x="158" y="54" width="84" height="48" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeWidth="1" />
+        <rect x="158" y="118" width="84" height="48" stroke="currentColor" strokeWidth="1" />
+        <rect x="272" y="76" width="84" height="68" stroke="currentColor" strokeWidth="1" />
+        <path d="M128 110 H144 V78 H158" stroke="currentColor" strokeWidth="1" />
+        <path d="M144 110 V142 H158" stroke="currentColor" strokeWidth="1" />
+        <path d="M242 78 H258 V110 H272" stroke="currentColor" strokeWidth="1" />
+        <path d="M242 142 H258 V110" stroke="currentColor" strokeWidth="1" />
+      </svg>
+    );
+  }
 
-function ProjectCard({
-  project,
-  index,
-}: {
-  project: (typeof projects)[0];
-  index: number;
-}) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
-  const [expanded, setExpanded] = useState(false);
+  if (variant === "commerce") {
+    return (
+      <svg
+        viewBox="0 0 400 220"
+        className="w-full h-full text-white/25 group-hover:text-white/40 transition-colors duration-300"
+        fill="none"
+        aria-hidden="true"
+      >
+        <rect x="24" y="24" width="352" height="172" stroke="currentColor" strokeWidth="1" />
+        <rect x="40" y="42" width="196" height="136" stroke="currentColor" strokeWidth="1" />
+        <circle cx="138" cy="110" r="24" stroke="currentColor" strokeWidth="1" />
+        <polygon points="132,99 152,110 132,121" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="1" />
+        <rect x="252" y="42" width="108" height="84" stroke="currentColor" strokeWidth="1" />
+        <line x1="264" y1="62" x2="340" y2="62" stroke="currentColor" strokeWidth="1" />
+        <line x1="264" y1="80" x2="328" y2="80" stroke="currentColor" strokeWidth="1" />
+        <line x1="264" y1="98" x2="344" y2="98" stroke="currentColor" strokeWidth="1" />
+        <rect x="252" y="138" width="108" height="40" fill="currentColor" fillOpacity="0.16" stroke="currentColor" strokeWidth="1" />
+      </svg>
+    );
+  }
 
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 30 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, delay: index * 0.15 }}
-      whileHover={{ y: -6, transition: { duration: 0.25 } }}
-      className="group rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-white/[0.15] overflow-hidden transition-all duration-300 relative"
+    <svg
+      viewBox="0 0 400 220"
+      className="w-full h-full text-white/25 group-hover:text-white/40 transition-colors duration-300"
+      fill="none"
+      aria-hidden="true"
     >
-      {/* Hover glow */}
-      <div className="absolute inset-0 bg-gradient-to-t from-white/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-      {/*
-        PLACEHOLDER: Project Image Area
-        ===============================
-        Currently shows a gray placeholder. To show a real screenshot:
-        1. Uncomment the <Image> block below
-        2. Delete the placeholder <motion.div> that says "Project Preview"
-        3. Make sure project.image is set in the data above
-      */}
-      <div className="relative h-44 bg-gradient-to-br from-white/[0.04] to-white/[0.01] flex items-center justify-center border-b border-white/[0.04] overflow-hidden">
-        {/* PLACEHOLDER: Uncomment this block and delete the placeholder div below to show project screenshots:
-        {project.image && (
-          <Image
-            src={project.image}
-            alt={project.title}
-            fill
-            className="object-cover"
-          />
-        )}
-        */}
-        <motion.div
-          whileHover={{ scale: 1.05 }}
-          transition={{ duration: 0.5 }}
-          className="text-xs text-white/20 tracking-widest uppercase"
-        >
-          Project Preview
-        </motion.div>
-        {/* Hover overlay with links */}
-        <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-3">
-          <motion.a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            initial={{ opacity: 0, y: 10 }}
-            whileHover={{ scale: 1.1 }}
-            className="opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 delay-75 w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black"
-          >
-            <Github size={16} />
-          </motion.a>
-          <motion.a
-            href={project.live}
-            target="_blank"
-            rel="noopener noreferrer"
-            initial={{ opacity: 0, y: 10 }}
-            whileHover={{ scale: 1.1 }}
-            className="opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 delay-150 w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black"
-          >
-            <ExternalLink size={16} />
-          </motion.a>
-        </div>
-      </div>
-
-      <div className="p-6 relative z-10">
-        <h3 className="text-base font-semibold text-white mb-2 tracking-tight group-hover:text-white transition-colors">
-          {project.title}
-        </h3>
-        <p className="text-sm text-white/40 leading-relaxed mb-4 group-hover:text-white/50 transition-colors duration-300">
-          {project.description}
-        </p>
-
-        {/* Technologies */}
-        <div className="flex flex-wrap gap-2 mb-4">
-          {project.technologies.map((tech) => (
-            <span
-              key={tech}
-              className="text-xs px-3 py-1 rounded-full bg-white/[0.05] text-white/50 group-hover:bg-white/[0.1] group-hover:text-white/70 transition-all duration-300"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-
-        {/* Key Features */}
-        <div className="mb-2">
-          <button
-            onClick={() => setExpanded(!expanded)}
-            className="inline-flex items-center gap-1 text-xs text-white/30 hover:text-white/60 transition-colors group/btn"
-          >
-            {expanded ? "Hide Features" : "View Features"}
-            <motion.span
-              animate={{ rotate: expanded ? 180 : 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <ChevronDown size={12} />
-            </motion.span>
-          </button>
-          <AnimatePresence>
-            {expanded && (
-              <motion.ul
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.2 }}
-                className="mt-2 space-y-1.5 overflow-hidden"
-              >
-                {project.features.map((feature) => (
-                  <motion.li
-                    key={feature}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    className="text-xs text-white/40 flex items-center gap-2"
-                  >
-                    <span className="w-1 h-1 rounded-full bg-white/30" />
-                    {feature}
-                  </motion.li>
-                ))}
-              </motion.ul>
-            )}
-          </AnimatePresence>
-        </div>
-
-        {/* Links - visible below fold */}
-        <div className="flex items-center gap-3 pt-3 border-t border-white/[0.04]">
-          <motion.a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ x: 2 }}
-            className="inline-flex items-center gap-1.5 text-xs text-white/40 hover:text-white transition-colors"
-          >
-            <Github size={14} />
-            Code
-          </motion.a>
-          <motion.a
-            href={project.live}
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ x: 2 }}
-            className="inline-flex items-center gap-1.5 text-xs text-white/40 hover:text-white transition-colors"
-          >
-            <ExternalLink size={14} />
-            Live Demo
-          </motion.a>
-        </div>
-      </div>
-    </motion.div>
+      <rect x="24" y="24" width="352" height="172" stroke="currentColor" strokeWidth="1" />
+      <rect x="40" y="42" width="96" height="62" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeWidth="1" />
+      <rect x="152" y="42" width="96" height="62" stroke="currentColor" strokeWidth="1" />
+      <rect x="264" y="42" width="96" height="62" stroke="currentColor" strokeWidth="1" />
+      <rect x="40" y="120" width="208" height="58" stroke="currentColor" strokeWidth="1" />
+      <rect x="264" y="120" width="96" height="58" stroke="currentColor" strokeWidth="1" />
+      <line x1="278" y1="142" x2="346" y2="142" stroke="currentColor" strokeWidth="1" />
+      <line x1="278" y1="158" x2="324" y2="158" stroke="currentColor" strokeWidth="1" />
+    </svg>
   );
 }
 
 export default function Projects() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const [selected, setSelected] = useState<ProjectItem | null>(null);
+  const [activeShotIndex, setActiveShotIndex] = useState(0);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!selected) return;
+
+    closeBtnRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelected(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      triggerRef.current?.focus();
+    };
+  }, [selected]);
+
+  const openModal = (project: ProjectItem, buttonEl: HTMLButtonElement) => {
+    triggerRef.current = buttonEl;
+    setActiveShotIndex(0);
+    setSelected(project);
+  };
 
   return (
-    <section id="projects" className="py-24 lg:py-32">
+    <section
+      id="projects"
+      className="py-24 lg:py-32 border-b border-white/[0.06] cv-auto"
+    >
       <div className="container mx-auto px-6 lg:px-16">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="mb-16"
+        <div
+          data-reveal
+          className="reveal grid lg:grid-cols-12 gap-6 items-end mb-14"
         >
-          <p className="text-sm text-white/30 tracking-widest uppercase mb-3">
-            My Work
+          <div className="lg:col-span-7">
+            <p className="font-mono text-xs text-neutral-400 tracking-widest uppercase mb-3">
+              04 / Selected Work
+            </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+              Projects
+            </h2>
+          </div>
+          <p className="lg:col-span-5 text-sm text-neutral-400 leading-relaxed lg:text-right">
+            Production enterprise, SaaS, live-commerce, and fulfillment systems
+            engineered for reliability and scale.
           </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
-            Projects
-          </h2>
-          <p className="text-sm text-white/40 mt-4 max-w-md">
-            A selection of projects that showcase my skills and experience.
-          </p>
-        </motion.div>
+        </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {projects.map((project, index) => (
-            <ProjectCard
-              key={index}
-              project={project}
-              index={index}
-            />
-          ))}
+        {/* Balanced 1 + 3 Swiss Architectural Grid */}
+        <div className="grid lg:grid-cols-12 gap-px bg-white/[0.08] border border-white/[0.08]">
+          {projects.map((project, index) => {
+            const isLead = index === 0;
+            return (
+              <article
+                key={project.id}
+                data-reveal
+                data-reveal-delay={String(index * 70)}
+                className={`reveal group bg-[#070707] hover:bg-[#0b0b0b] transition-colors duration-200 flex flex-col justify-between ${
+                  isLead ? "lg:col-span-12 lg:grid lg:grid-cols-12" : "lg:col-span-4"
+                }`}
+              >
+                {/* Project Screenshot or Architectural Schematic */}
+                <div
+                  className={`relative overflow-hidden bg-[#0a0a0a] border-b border-white/[0.08] ${
+                    isLead
+                      ? "lg:col-span-6 lg:border-b-0 lg:border-r h-60 sm:h-72 lg:h-full min-h-[290px]"
+                      : "h-48"
+                  }`}
+                >
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={`${project.title} interface screenshot`}
+                      fill
+                      sizes={
+                        isLead
+                          ? "(max-width: 1024px) 100vw, 50vw"
+                          : "(max-width: 1024px) 100vw, 33vw"
+                      }
+                      quality={85}
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                    />
+                  ) : (
+                    <div className="w-full h-full p-5 flex items-center justify-center bg-arch-grid">
+                      <ProjectSchematic variant={project.schematic} />
+                    </div>
+                  )}
+
+                  <span className="absolute top-4 left-4 font-mono text-[11px] text-neutral-300 tabular-nums bg-[#050505]/90 px-2 py-0.5 border border-white/[0.1]">
+                    {project.index}
+                  </span>
+                </div>
+
+                {/* Project Summary & Actions */}
+                <div
+                  className={`p-7 lg:p-8 flex flex-col justify-between ${
+                    isLead ? "lg:col-span-6 lg:p-10" : ""
+                  }`}
+                >
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-widest text-neutral-400 mb-2">
+                      {project.category}
+                    </p>
+                    <h3 className="text-xl lg:text-2xl font-semibold text-white tracking-tight mb-3">
+                      {project.title}
+                    </h3>
+                    <p className="text-sm text-neutral-400 leading-relaxed mb-6">
+                      {project.description}
+                    </p>
+
+                    {/* Monospace inline stack (zero pill badges) */}
+                    <div className="font-mono text-xs text-neutral-300 mb-6 flex flex-wrap gap-x-2.5 gap-y-1">
+                      {project.technologies.map((tech, i) => (
+                        <span key={tech} className="inline-flex items-center gap-2.5">
+                          {i > 0 && (
+                            <span aria-hidden="true" className="text-white/20">
+                              /
+                            </span>
+                          )}
+                          <span>{tech}</span>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Actions */}
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-white/[0.06]">
+                    <div className="flex items-center gap-4">
+                      {project.github ? (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View ${project.title} on GitHub`}
+                          className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-300 hover:text-white transition-colors"
+                        >
+                          <Github size={14} />
+                          <span>{project.githubLabel ?? "Code"}</span>
+                        </a>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-500">
+                          <Lock size={13} />
+                          <span>Private Repo</span>
+                        </span>
+                      )}
+
+                      {project.live && (
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open ${project.title} live demo`}
+                          className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-300 hover:text-white transition-colors"
+                        >
+                          <ExternalLink size={14} />
+                          <span>Live Demo</span>
+                        </a>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={(e) => openModal(project, e.currentTarget)}
+                      aria-label={`Inspect ${project.title} architecture and screenshots`}
+                      className="inline-flex items-center gap-1.5 text-xs font-mono text-white border border-white/[0.15] hover:bg-white hover:text-black px-3 py-1.5 rounded-md transition-colors"
+                    >
+                      <span>{project.gallery?.length ? "Screens & Specs" : "Inspect"}</span>
+                      <Maximize2 size={12} />
+                    </button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
+
+      {/* Accessible Project Architecture & Screenshot Inspector Modal */}
+      {selected && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-modal-title"
+          className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/80"
+          onClick={() => setSelected(null)}
+        >
+          <div
+            className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-[#0b0b0b] border border-white/[0.15] rounded-xl shadow-2xl panel-enter"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-[#0b0b0b] border-b border-white/[0.08]">
+              <span className="font-mono text-xs text-neutral-400 uppercase tracking-widest">
+                {selected.index} / {selected.category}
+              </span>
+              <button
+                ref={closeBtnRef}
+                type="button"
+                onClick={() => setSelected(null)}
+                aria-label="Close project details"
+                className="p-1.5 text-neutral-400 hover:text-white border border-white/[0.1] rounded-md transition-colors"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="p-6 sm:p-8 space-y-6">
+              {selected.gallery && selected.gallery.length > 0 && (
+                <div className="space-y-3">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden border border-white/[0.1] bg-[#070707]">
+                    <Image
+                      src={selected.gallery[activeShotIndex].src}
+                      alt={`${selected.title} — ${selected.gallery[activeShotIndex].label}`}
+                      fill
+                      sizes="(max-width: 768px) 92vw, 620px"
+                      quality={85}
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <div
+                    role="tablist"
+                    aria-label="Project screenshots"
+                    className="flex flex-wrap border border-white/[0.1] bg-[#070707]"
+                  >
+                    {selected.gallery.map((shot, idx) => (
+                      <button
+                        key={shot.src}
+                        type="button"
+                        role="tab"
+                        aria-selected={activeShotIndex === idx}
+                        onClick={() => setActiveShotIndex(idx)}
+                        className={`px-3 py-1.5 font-mono text-[11px] border-r last:border-r-0 border-white/[0.08] transition-colors ${
+                          activeShotIndex === idx
+                            ? "bg-white text-black"
+                            : "text-neutral-400 hover:text-white"
+                        }`}
+                      >
+                        {shot.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div>
+                <h3
+                  id="project-modal-title"
+                  className="text-2xl font-bold text-white tracking-tight mb-2"
+                >
+                  {selected.title}
+                </h3>
+                <p className="text-sm text-neutral-400 leading-relaxed">
+                  {selected.description}
+                </p>
+              </div>
+
+              <div className="p-4 border border-white/[0.08] bg-[#070707]">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-neutral-500 mb-1.5">
+                  Architecture Note
+                </p>
+                <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                  {selected.architectureNote}
+                </p>
+              </div>
+
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-neutral-500 mb-3">
+                  Key Capabilities
+                </p>
+                <ul className="space-y-2">
+                  {selected.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex items-center gap-2.5 text-sm text-neutral-300"
+                    >
+                      <ArrowRight size={13} className="text-white/50 shrink-0" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
+                <div className="font-mono text-xs text-neutral-400">
+                  {selected.technologies.join(" · ")}
+                </div>
+                <div className="flex items-center gap-3">
+                  {selected.github ? (
+                    <a
+                      href={selected.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium px-4 py-2 rounded-md border border-white/[0.15] text-white hover:bg-white hover:text-black transition-colors"
+                    >
+                      <Github size={14} />
+                      <span>{selected.githubLabel ?? "GitHub"}</span>
+                    </a>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-neutral-500 border border-white/[0.08] px-3 py-1.5 rounded-md">
+                      <Lock size={12} />
+                      <span>Private Repository</span>
+                    </span>
+                  )}
+                  {selected.live && (
+                    <a
+                      href={selected.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium px-4 py-2 rounded-md bg-white text-black hover:bg-neutral-200 transition-colors"
+                    >
+                      <ExternalLink size={14} />
+                      <span>Live Demo</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

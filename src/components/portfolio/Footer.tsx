@@ -1,42 +1,48 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Github, Linkedin } from "lucide-react";
+import { Github, Linkedin, ArrowUp } from "lucide-react";
+import { siteConfig } from "@/data/portfolio";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/[0.05] py-8 mt-auto">
+    <footer className="border-t border-white/[0.08] py-8 mt-auto bg-[#050505]">
       <div className="container mx-auto px-6 lg:px-16">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-white/25">
-            &copy; {currentYear} Oli Alemayehu. All rights reserved.
+          <p className="font-mono text-xs text-neutral-400">
+            &copy; {currentYear} {siteConfig.name}. All rights reserved.
           </p>
 
-          <div className="flex items-center gap-4">
-            <motion.a
-              href="https://github.com/olix09"
+          <div className="flex items-center gap-5">
+            <a
+              href={siteConfig.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.2, y: -2 }}
-              whileTap={{ scale: 0.9 }}
-              className="text-white/20 hover:text-white/60 transition-colors"
-              aria-label="GitHub"
+              className="text-neutral-400 hover:text-white transition-colors"
+              aria-label="GitHub Profile"
             >
               <Github size={16} />
-            </motion.a>
-            <motion.a
-              href="#" // PLACEHOLDER: Replace with your LinkedIn URL
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.2, y: -2 }}
-              whileTap={{ scale: 0.9 }}
-              className="text-white/20 hover:text-white/60 transition-colors"
-              aria-label="LinkedIn"
+            </a>
+
+            {siteConfig.linkedinUrl && (
+              <a
+                href={siteConfig.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-neutral-400 hover:text-white transition-colors"
+                aria-label="LinkedIn Profile"
+              >
+                <Linkedin size={16} />
+              </a>
+            )}
+
+            <a
+              href="#home"
+              aria-label="Back to top"
+              className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-neutral-400 hover:text-white transition-colors"
             >
-              <Linkedin size={16} />
-            </motion.a>
+              <span>Top</span>
+              <ArrowUp size={13} />
+            </a>
           </div>
         </div>
       </div>

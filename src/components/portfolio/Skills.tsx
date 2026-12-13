@@ -1,136 +1,115 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-
-const skillCategories = [
-  {
-    title: "Frontend Development",
-    skills: [
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "TypeScript",
-      "React",
-      "Next.js",
-      "Tailwind CSS",
-      "Responsive Design",
-    ],
-  },
-  {
-    title: "Backend Development",
-    skills: [
-      "Node.js",
-      "Express.js",
-      "Django",
-      "REST APIs",
-      "JWT/OAuth",
-      "Python",
-    ],
-  },
-  {
-    title: "Databases & Cloud",
-    skills: [
-      "PostgreSQL",
-      "MySQL",
-      "MongoDB",
-      "Firebase",
-      "Supabase",
-      "Cloudinary",
-    ],
-  },
-  {
-    title: "Tools & Workflow",
-    skills: [
-      "Git",
-      "GitHub",
-      "VS Code",
-      "Postman",
-      "Figma",
-      "Docker",
-      "Vercel",
-      "Netlify",
-    ],
-  },
-];
-
-function SkillCard({
-  category,
-  index,
-}: {
-  category: (typeof skillCategories)[0];
-  index: number;
-}) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 30 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      whileHover={{ y: -6, transition: { duration: 0.25 } }}
-      className="p-6 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-white/[0.15] transition-all duration-300 group relative overflow-hidden"
-    >
-      {/* Hover glow */}
-      <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
-      <div className="relative z-10">
-        <h3 className="text-sm font-semibold text-white mb-4 tracking-tight">
-          {category.title}
-        </h3>
-        <div className="flex flex-wrap gap-2">
-          {category.skills.map((skill, i) => (
-            <motion.span
-              key={skill}
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={isInView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ duration: 0.3, delay: 0.3 + index * 0.1 + i * 0.03 }}
-              whileHover={{ scale: 1.08, y: -2 }}
-              className="text-xs px-3 py-1.5 rounded-full bg-white/[0.05] text-white/50 hover:bg-white/[0.12] hover:text-white/80 hover:shadow-[0_0_12px_rgba(255,255,255,0.06)] transition-all duration-200 cursor-default"
-            >
-              {skill}
-            </motion.span>
-          ))}
-        </div>
-      </div>
-    </motion.div>
-  );
-}
+import { useState } from "react";
+import { skillCategories } from "@/data/portfolio";
 
 export default function Skills() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const [activeFilter, setActiveFilter] = useState<string>("all");
+
+  const visibleCategories =
+    activeFilter === "all"
+      ? skillCategories
+      : skillCategories.filter((c) => c.id === activeFilter);
 
   return (
-    <section id="skills" className="py-24 lg:py-32">
+    <section
+      id="skills"
+      className="py-24 lg:py-32 border-b border-white/[0.06] cv-auto"
+    >
       <div className="container mx-auto px-6 lg:px-16">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="mb-16"
+        <div
+          data-reveal
+          className="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14"
         >
-          <p className="text-sm text-white/30 tracking-widest uppercase mb-3">
-            What I Work With
-          </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
-            Skills
-          </h2>
-          <p className="text-sm text-white/40 mt-4 max-w-md">
-            Building modern, scalable applications with clean code and
-            exceptional user experiences.
-          </p>
-        </motion.div>
+          <div>
+            <p className="font-mono text-xs text-neutral-400 tracking-widest uppercase mb-3">
+              03 / What I Work With
+            </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+              Skills
+            </h2>
+          </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {skillCategories.map((category, index) => (
-            <SkillCard
-              key={category.title}
-              category={category}
-              index={index}
-            />
+          {/* Domain filter tabs (no pill badges) */}
+          <div
+            role="tablist"
+            aria-label="Filter skills by domain"
+            className="flex flex-wrap border border-white/[0.1] bg-[#080808]"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeFilter === "all"}
+              onClick={() => setActiveFilter("all")}
+              className={`px-3.5 py-2 font-mono text-xs border-r border-white/[0.08] transition-colors ${
+                activeFilter === "all"
+                  ? "bg-white text-black"
+                  : "text-neutral-400 hover:text-white"
+              }`}
+            >
+              All
+            </button>
+            {skillCategories.map((cat, idx) => (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={activeFilter === cat.id}
+                onClick={() => setActiveFilter(cat.id)}
+                className={`px-3.5 py-2 font-mono text-xs ${
+                  idx < skillCategories.length - 1
+                    ? "border-r border-white/[0.08]"
+                    : ""
+                } transition-colors ${
+                  activeFilter === cat.id
+                    ? "bg-white text-black"
+                    : "text-neutral-400 hover:text-white"
+                }`}
+              >
+                {cat.title.split(" ")[0]}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Clean Monospace Technical Matrix */}
+        <div
+          className={`grid gap-px bg-white/[0.08] border border-white/[0.08] ${
+            visibleCategories.length === 1
+              ? "grid-cols-1"
+              : "sm:grid-cols-2 lg:grid-cols-4"
+          }`}
+        >
+          {visibleCategories.map((category, catIndex) => (
+            <div
+              key={category.id}
+              className="bg-[#070707] p-6 lg:p-7 flex flex-col justify-between panel-enter"
+            >
+              <div>
+                <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/[0.06]">
+                  <h3 className="text-sm font-semibold text-white tracking-tight">
+                    {category.title}
+                  </h3>
+                  <span className="font-mono text-[11px] text-neutral-500 tabular-nums">
+                    0{catIndex + 1}
+                  </span>
+                </div>
+
+                <ul className="divide-y divide-white/[0.05]">
+                  {category.skills.map((skill, idx) => (
+                    <li
+                      key={skill}
+                      className="py-2.5 flex items-center justify-between text-xs sm:text-sm text-neutral-300 hover:text-white transition-colors"
+                    >
+                      <span>{skill}</span>
+                      <span className="font-mono text-[10px] text-neutral-500 tabular-nums">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           ))}
         </div>
       </div>

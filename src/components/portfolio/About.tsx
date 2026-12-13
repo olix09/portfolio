@@ -1,161 +1,126 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-
-const processSteps = [
-  {
-    number: "01",
-    title: "Discover",
-    description: "Understand project goals, user needs, and technical requirements.",
-  },
-  {
-    number: "02",
-    title: "Design & Plan",
-    description:
-      "Create interfaces, define architecture, and plan scalable solutions.",
-  },
-  {
-    number: "03",
-    title: "Develop & Deliver",
-    description:
-      "Build responsive, optimized, and secure applications.",
-  },
-];
-
-const stats = [
-  { value: "02+", label: "Years Of Experience" },
-  { value: "20+", label: "Projects Completed" },
-  { value: "05+", label: "Clients Served" },
-];
-
-function ProcessStep({
-  step,
-  index,
-}: {
-  step: (typeof processSteps)[0];
-  index: number;
-}) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 20 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
-      whileHover={{ y: -4, transition: { duration: 0.25 } }}
-      className="p-5 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-white/[0.12] transition-all duration-300 group relative overflow-hidden"
-    >
-      {/* Hover glow */}
-      <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
-      <div className="relative z-10">
-        <span className="text-2xl font-bold text-white/10 mb-3 block group-hover:text-white/20 transition-colors duration-300">
-          {step.number}
-        </span>
-        <h4 className="text-sm font-semibold text-white mb-2">
-          {step.title}
-        </h4>
-        <p className="text-xs text-white/40 leading-relaxed group-hover:text-white/50 transition-colors duration-300">
-          {step.description}
-        </p>
-      </div>
-    </motion.div>
-  );
-}
-
-function StatCard({
-  stat,
-  index,
-}: {
-  stat: (typeof stats)[0];
-  index: number;
-}) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 20 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, delay: 0.1 + index * 0.1 }}
-      whileHover={{ scale: 1.04, transition: { duration: 0.25 } }}
-      className="text-center py-8 rounded-2xl bg-white/[0.02] border border-white/[0.05] hover:border-white/[0.15] transition-all duration-300 group relative overflow-hidden"
-    >
-      {/* Hover radial glow */}
-      <div className="absolute inset-0 bg-gradient-to-t from-white/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
-      <div className="relative z-10">
-        <span className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white block mb-2 group-hover:scale-110 transition-transform duration-300 inline-block">
-          {stat.value}
-        </span>
-        <span className="text-xs sm:text-sm text-white/30 group-hover:text-white/50 transition-colors duration-300">
-          {stat.label}
-        </span>
-      </div>
-    </motion.div>
-  );
-}
+import { useState } from "react";
+import { ArrowRight } from "lucide-react";
+import { processSteps, siteConfig, stats } from "@/data/portfolio";
 
 export default function About() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const [activeStep, setActiveStep] = useState(0);
+  const current = processSteps[activeStep];
 
   return (
-    <section id="about" className="py-24 lg:py-32">
+    <section
+      id="about"
+      className="py-24 lg:py-32 border-b border-white/[0.06] cv-auto"
+    >
       <div className="container mx-auto px-6 lg:px-16">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="mb-16"
+        <div
+          data-reveal
+          className="reveal grid lg:grid-cols-12 gap-10 lg:gap-16 mb-16"
         >
-          <p className="text-sm text-white/30 tracking-widest uppercase mb-3">
-            Get To Know Me
-          </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
-            About Me
-          </h2>
-        </motion.div>
+          <div className="lg:col-span-5">
+            <p className="font-mono text-xs text-neutral-400 tracking-widest uppercase mb-3">
+              02 / Get To Know Me
+            </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-6">
+              About Me
+            </h2>
+            <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
+              {siteConfig.aboutBio}
+            </p>
+          </div>
 
-        {/* Bio */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-sm sm:text-base text-white/50 leading-relaxed max-w-2xl mx-auto text-center mb-20"
-        >
-          I&apos;m a Full Stack Developer who enjoys transforming ideas into
-          modern, high-performance web applications. I focus on building clean,
-          scalable, and user-friendly solutions with attention to both design and
-          functionality. My goal is to create digital experiences that are fast,
-          reliable, and built to last.
-        </motion.p>
+          {/* Interactive 01 / 02 / 03 Engineering Approach Stepper */}
+          <div className="lg:col-span-7 border border-white/[0.08] bg-[#080808]">
+            <div
+              role="tablist"
+              aria-label="Engineering workflow steps"
+              className="grid grid-cols-3 border-b border-white/[0.08]"
+            >
+              {processSteps.map((step, index) => {
+                const isSelected = activeStep === index;
+                return (
+                  <button
+                    key={step.number}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    aria-controls={`step-panel-${step.number}`}
+                    id={`step-tab-${step.number}`}
+                    onClick={() => setActiveStep(index)}
+                    className={`px-4 py-4 text-left border-r last:border-r-0 border-white/[0.08] transition-colors ${
+                      isSelected
+                        ? "bg-white text-black"
+                        : "bg-transparent text-neutral-400 hover:text-white hover:bg-white/[0.03]"
+                    }`}
+                  >
+                    <span
+                      className={`block font-mono text-[11px] tabular-nums mb-1 ${
+                        isSelected ? "text-black/60" : "text-neutral-500"
+                      }`}
+                    >
+                      {step.number}
+                    </span>
+                    <span className="text-xs sm:text-sm font-semibold block truncate">
+                      {step.title}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
 
-        {/* My Approach */}
-        <div className="mb-20">
-          <motion.h3
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-lg font-semibold text-white mb-8"
-          >
-            My Approach
-          </motion.h3>
+            <div
+              key={current.number}
+              role="tabpanel"
+              id={`step-panel-${current.number}`}
+              aria-labelledby={`step-tab-${current.number}`}
+              className="p-6 sm:p-8 panel-enter"
+            >
+              <div className="flex items-center justify-between mb-4">
+                <span className="font-mono text-xs text-neutral-500 uppercase tracking-widest">
+                  Phase {current.number} — {current.title}
+                </span>
+                <span className="font-mono text-xs text-neutral-500 tabular-nums">
+                  {activeStep + 1} / {processSteps.length}
+                </span>
+              </div>
 
-          <div className="grid sm:grid-cols-3 gap-4">
-            {processSteps.map((step, index) => (
-              <ProcessStep key={step.number} step={step} index={index} />
-            ))}
+              <p className="text-sm sm:text-base text-neutral-200 leading-relaxed mb-6">
+                {current.summary}
+              </p>
+
+              <ul className="space-y-2.5 border-t border-white/[0.06] pt-5">
+                {current.deliverables.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-3 text-xs sm:text-sm text-neutral-400"
+                  >
+                    <ArrowRight size={13} className="text-white/50 shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-3 gap-4">
-          {stats.map((stat, index) => (
-            <StatCard key={stat.label} stat={stat} index={index} />
+        {/* Hairline Stats Row */}
+        <div
+          data-reveal
+          className="reveal grid grid-cols-1 sm:grid-cols-3 border-t border-l border-white/[0.08]"
+        >
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="p-8 border-r border-b border-white/[0.08] bg-[#070707] flex items-baseline justify-between gap-4"
+            >
+              <span className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight tabular-nums">
+                {stat.value}
+              </span>
+              <span className="font-mono text-xs uppercase tracking-wider text-neutral-400 text-right">
+                {stat.label}
+              </span>
+            </div>
           ))}
         </div>
       </div>

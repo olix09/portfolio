@@ -51,7 +51,12 @@ test
 prompt
 
 server.log
-# Sandbox / temp
+# Sandbox / temp / local OS
 /skills/
 /upload/
 .zscripts
+.directory
+/db/
+/prisma/db/
+/portfolio/
+*.tsbuildinfo
