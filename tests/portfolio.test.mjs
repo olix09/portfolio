@@ -277,3 +277,33 @@ test("Database & Env Security: Prisma uses hosted postgresql and .gitignore bloc
     "Prisma client must not unconditionally log SQL queries in production"
   );
 });
+
+test("Mobile & Casual Polish: borderless hero portrait, compact mobile padding, no crosshair clutter", () => {
+  const hero = readSrc("src/components/portfolio/Hero.tsx");
+  assert.doesNotMatch(hero, /HeroCrosshair/, "Hero must not render coordinate crosshair clutter");
+  assert.doesNotMatch(hero, /01 \/ PROFILE/, "Hero portrait must not render stiff profile stamp");
+  assert.doesNotMatch(hero, /border-t border-l/, "Hero portrait must not have corner registration borders");
+  assert.doesNotMatch(hero, /\bmin-h-\[100dvh\]/, "Hero must not force full 100dvh height on mobile");
+
+  for (const file of [
+    "src/components/portfolio/Services.tsx",
+    "src/components/portfolio/About.tsx",
+    "src/components/portfolio/Skills.tsx",
+    "src/components/portfolio/Projects.tsx",
+    "src/components/portfolio/Contact.tsx",
+  ]) {
+    const content = readSrc(file);
+    assert.doesNotMatch(
+      content,
+      /(?:^|[\s"'])py-24\b/,
+      `${file} must use compact mobile vertical padding instead of unprefixed py-24`
+    );
+  }
+
+  const projects = readSrc("src/components/portfolio/Projects.tsx");
+  assert.match(
+    projects,
+    /snap-x/,
+    "Projects.tsx must use horizontal snap scrolling on mobile to prevent long vertical scroll"
+  );
+});

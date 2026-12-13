@@ -21,7 +21,7 @@ export default function Contact() {
     email: "",
     subject: "",
     message: "",
-    website: "", // Honeypot field
+    website: "",
   });
 
   const handleChange = (
@@ -85,37 +85,38 @@ export default function Contact() {
   };
 
   const inputClass =
-    "w-full text-sm bg-[#0a0a0a] border border-white/[0.1] rounded-md px-4 py-3 text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/40 transition-colors";
+    "w-full text-sm bg-[#080808] border border-white/[0.1] rounded-lg px-3.5 py-2.5 text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/40 transition-colors";
 
   return (
-    <section id="contact" className="py-24 lg:py-32 cv-auto">
-      <div className="container mx-auto px-6 lg:px-16">
+    <section
+      id="contact"
+      className="py-14 sm:py-20 lg:py-24 border-t border-white/[0.06] cv-auto"
+    >
+      <div className="container mx-auto px-5 sm:px-6 lg:px-16">
         <div
           data-reveal
-          className="reveal grid lg:grid-cols-12 gap-6 items-end mb-14"
+          className="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8 sm:mb-12"
         >
-          <div className="lg:col-span-7">
-            <p className="font-mono text-xs text-neutral-400 tracking-widest uppercase mb-3">
-              05 / Get In Touch
+          <div>
+            <p className="font-mono text-xs text-neutral-400 uppercase tracking-wider mb-2">
+              Get In Touch
             </p>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
               Contact
             </h2>
           </div>
-          <p className="lg:col-span-5 text-sm text-neutral-400 leading-relaxed lg:text-right">
-            Have a project in mind or want to collaborate? Send a message or
-            reach out directly.
+          <p className="text-xs sm:text-sm text-neutral-400 sm:text-right max-w-sm">
+            Have a project or role in mind? Drop a quick message below.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
           {/* Contact Form */}
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="lg:col-span-7 space-y-5 p-6 sm:p-8 border border-white/[0.08] bg-[#070707]"
+            className="lg:col-span-7 space-y-4 p-5 sm:p-7 rounded-xl border border-white/[0.08] bg-[#0b0b0b]"
           >
-            {/* Hidden honeypot for automated spam bots */}
             <div className="hidden" aria-hidden="true">
               <label htmlFor="website">Website</label>
               <input
@@ -133,7 +134,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="name"
-                  className="font-mono text-xs text-neutral-400 mb-2 block"
+                  className="text-xs text-neutral-400 mb-1.5 block"
                 >
                   Name *
                 </label>
@@ -153,7 +154,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="email"
-                  className="font-mono text-xs text-neutral-400 mb-2 block"
+                  className="text-xs text-neutral-400 mb-1.5 block"
                 >
                   Email *
                 </label>
@@ -174,7 +175,7 @@ export default function Contact() {
             <div>
               <label
                 htmlFor="subject"
-                className="font-mono text-xs text-neutral-400 mb-2 block"
+                className="text-xs text-neutral-400 mb-1.5 block"
               >
                 Subject
               </label>
@@ -191,10 +192,10 @@ export default function Contact() {
             </div>
 
             <div>
-              <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center justify-between mb-1.5">
                 <label
                   htmlFor="message"
-                  className="font-mono text-xs text-neutral-400"
+                  className="text-xs text-neutral-400"
                 >
                   Message *
                 </label>
@@ -210,7 +211,7 @@ export default function Contact() {
                 value={form.message}
                 onChange={handleChange}
                 placeholder="Tell me about your project..."
-                rows={5}
+                rows={4}
                 className={`${inputClass} resize-none`}
               />
             </div>
@@ -218,7 +219,7 @@ export default function Contact() {
             {errorMsg && (
               <p
                 role="alert"
-                className="text-xs font-mono text-red-400 border border-red-500/20 bg-red-500/5 px-3 py-2 rounded-md"
+                className="text-xs font-mono text-red-400 border border-red-500/20 bg-red-500/5 px-3 py-2 rounded-lg"
               >
                 {errorMsg}
               </p>
@@ -227,7 +228,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center gap-2 text-sm font-medium px-6 py-2.5 rounded-md bg-white text-black hover:bg-neutral-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-sm font-medium px-6 py-2.5 min-h-[44px] rounded-lg bg-white text-black hover:bg-neutral-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <>
@@ -243,26 +244,24 @@ export default function Contact() {
             </button>
           </form>
 
-          {/* Direct Links & Availability */}
-          <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
-            <div>
-              <p className="font-mono text-xs text-neutral-400 tracking-widest uppercase mb-4">
-                Direct Channels
-              </p>
-              <div className="border-t border-white/[0.08]">
-                {contactLinks.map((link) => {
+          {/* Direct Links */}
+          <div className="lg:col-span-5 flex flex-col justify-between gap-6">
+            <div className="rounded-xl border border-white/[0.08] bg-[#0b0b0b] divide-y divide-white/[0.06]">
+              {contactLinks
+                .filter((l) => l.href !== null)
+                .map((link) => {
                   const Icon = linkIcons[link.id];
                   if (link.id === "email") {
                     return (
                       <div
                         key={link.id}
-                        className="flex items-center justify-between gap-3 py-4 border-b border-white/[0.08]"
+                        className="flex items-center justify-between gap-3 p-4"
                       >
                         <a
                           href={link.href ?? undefined}
                           className="flex items-center gap-3 text-sm text-neutral-200 hover:text-white transition-colors min-w-0"
                         >
-                          <span className="w-9 h-9 border border-white/[0.1] bg-[#0a0a0a] flex items-center justify-center shrink-0">
+                          <span className="w-9 h-9 rounded-lg bg-[#141414] flex items-center justify-center shrink-0">
                             <Icon size={15} className="text-neutral-300" />
                           </span>
                           <span className="truncate">{link.value}</span>
@@ -271,7 +270,7 @@ export default function Contact() {
                           type="button"
                           onClick={handleCopyEmail}
                           aria-label="Copy email address"
-                          className="inline-flex items-center gap-1.5 font-mono text-[11px] text-neutral-400 hover:text-white border border-white/[0.1] px-2.5 py-1.5 rounded-md transition-colors shrink-0"
+                          className="inline-flex items-center gap-1.5 font-mono text-[11px] text-neutral-300 hover:text-white border border-white/[0.1] px-2.5 py-1.5 min-h-[36px] rounded-lg transition-colors shrink-0"
                         >
                           {copiedEmail ? <Check size={12} /> : <Copy size={12} />}
                           <span>{copiedEmail ? "Copied" : "Copy"}</span>
@@ -280,52 +279,31 @@ export default function Contact() {
                     );
                   }
 
-                  if (!link.href) {
-                    return (
-                      <div
-                        key={link.id}
-                        className="flex items-center justify-between gap-3 py-4 border-b border-white/[0.08] text-sm text-neutral-500"
-                      >
-                        <div className="flex items-center gap-3">
-                          <span className="w-9 h-9 border border-white/[0.06] bg-[#070707] flex items-center justify-center">
-                            <Icon size={15} />
-                          </span>
-                          <span>{link.label}</span>
-                        </div>
-                        <span className="font-mono text-[11px]">Unlinked</span>
-                      </div>
-                    );
-                  }
-
                   return (
                     <a
                       key={link.id}
-                      href={link.href}
+                      href={link.href ?? undefined}
                       target={link.external ? "_blank" : undefined}
                       rel={link.external ? "noopener noreferrer" : undefined}
-                      className="flex items-center justify-between gap-3 py-4 border-b border-white/[0.08] text-sm text-neutral-300 hover:text-white transition-colors group"
+                      className="flex items-center justify-between gap-3 p-4 text-sm text-neutral-300 hover:text-white transition-colors group"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="w-9 h-9 border border-white/[0.1] bg-[#0a0a0a] flex items-center justify-center group-hover:border-white/30 transition-colors">
+                        <span className="w-9 h-9 rounded-lg bg-[#141414] flex items-center justify-center">
                           <Icon size={15} className="text-neutral-300" />
                         </span>
                         <span>{link.value}</span>
                       </div>
                       <ArrowUpRight
                         size={15}
-                        className="text-neutral-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                        className="text-neutral-500 group-hover:text-white transition-colors"
                       />
                     </a>
                   );
                 })}
-              </div>
             </div>
 
-            <div className="p-6 border border-white/[0.08] bg-[#080808]">
-              <p className="font-mono text-[11px] uppercase tracking-widest text-neutral-500 mb-2">
-                Collaboration
-              </p>
-              <p className="text-sm text-neutral-300 leading-relaxed">
+            <div className="p-5 rounded-xl border border-white/[0.07] bg-[#0b0b0b]">
+              <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
                 {siteConfig.availabilityNote}
               </p>
             </div>

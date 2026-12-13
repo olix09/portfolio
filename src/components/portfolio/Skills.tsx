@@ -14,18 +14,18 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="py-24 lg:py-32 border-b border-white/[0.06] cv-auto"
+      className="py-14 sm:py-20 lg:py-24 border-t border-white/[0.06] cv-auto"
     >
-      <div className="container mx-auto px-6 lg:px-16">
+      <div className="container mx-auto px-5 sm:px-6 lg:px-16">
         <div
           data-reveal
-          className="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14"
+          className="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 sm:mb-12"
         >
           <div>
-            <p className="font-mono text-xs text-neutral-400 tracking-widest uppercase mb-3">
-              03 / What I Work With
+            <p className="font-mono text-xs text-neutral-400 uppercase tracking-wider mb-2">
+              Tech Stack
             </p>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
               Skills
             </h2>
           </div>
@@ -34,14 +34,14 @@ export default function Skills() {
           <div
             role="tablist"
             aria-label="Filter skills by domain"
-            className="flex flex-wrap border border-white/[0.1] bg-[#080808]"
+            className="flex flex-wrap rounded-lg border border-white/[0.08] bg-[#0b0b0b] overflow-hidden w-fit"
           >
             <button
               type="button"
               role="tab"
               aria-selected={activeFilter === "all"}
               onClick={() => setActiveFilter("all")}
-              className={`px-3.5 py-2 font-mono text-xs border-r border-white/[0.08] transition-colors ${
+              className={`px-3 py-2 font-mono text-xs border-r border-white/[0.08] transition-colors min-h-[38px] ${
                 activeFilter === "all"
                   ? "bg-white text-black"
                   : "text-neutral-400 hover:text-white"
@@ -56,7 +56,7 @@ export default function Skills() {
                 role="tab"
                 aria-selected={activeFilter === cat.id}
                 onClick={() => setActiveFilter(cat.id)}
-                className={`px-3.5 py-2 font-mono text-xs ${
+                className={`px-3 py-2 font-mono text-xs min-h-[38px] ${
                   idx < skillCategories.length - 1
                     ? "border-r border-white/[0.08]"
                     : ""
@@ -72,43 +72,45 @@ export default function Skills() {
           </div>
         </div>
 
-        {/* Clean Monospace Technical Matrix */}
+        {/* Horizontal snap on mobile when viewing All; clean grid on tablet/desktop */}
         <div
-          className={`grid gap-px bg-white/[0.08] border border-white/[0.08] ${
+          className={
             visibleCategories.length === 1
-              ? "grid-cols-1"
-              : "sm:grid-cols-2 lg:grid-cols-4"
-          }`}
+              ? "grid grid-cols-1"
+              : "flex overflow-x-auto snap-x snap-mandatory gap-3 -mx-5 px-5 pb-2 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-4"
+          }
         >
-          {visibleCategories.map((category, catIndex) => (
+          {visibleCategories.map((category) => (
             <div
               key={category.id}
-              className="bg-[#070707] p-6 lg:p-7 flex flex-col justify-between panel-enter"
+              className={`${
+                visibleCategories.length > 1
+                  ? "shrink-0 w-[78vw] max-w-[300px] sm:w-auto sm:max-w-none snap-start"
+                  : ""
+              } rounded-xl bg-[#0b0b0b] border border-white/[0.07] p-5 sm:p-6 panel-enter`}
             >
-              <div>
-                <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/[0.06]">
-                  <h3 className="text-sm font-semibold text-white tracking-tight">
-                    {category.title}
-                  </h3>
-                  <span className="font-mono text-[11px] text-neutral-500 tabular-nums">
-                    0{catIndex + 1}
-                  </span>
-                </div>
-
-                <ul className="divide-y divide-white/[0.05]">
-                  {category.skills.map((skill, idx) => (
-                    <li
-                      key={skill}
-                      className="py-2.5 flex items-center justify-between text-xs sm:text-sm text-neutral-300 hover:text-white transition-colors"
-                    >
-                      <span>{skill}</span>
-                      <span className="font-mono text-[10px] text-neutral-500 tabular-nums">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+              <div className="pb-3 mb-3 border-b border-white/[0.06]">
+                <h3 className="text-sm font-semibold text-white tracking-tight">
+                  {category.title}
+                </h3>
               </div>
+
+              <ul
+                className={
+                  visibleCategories.length === 1
+                    ? "grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-2.5"
+                    : "grid grid-cols-2 sm:grid-cols-1 gap-x-3 gap-y-2"
+                }
+              >
+                {category.skills.map((skill) => (
+                  <li
+                    key={skill}
+                    className="text-xs sm:text-sm text-neutral-300 hover:text-white transition-colors truncate"
+                  >
+                    {skill}
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>

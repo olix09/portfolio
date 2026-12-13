@@ -123,46 +123,46 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="py-24 lg:py-32 border-b border-white/[0.06] cv-auto"
+      className="py-14 sm:py-20 lg:py-24 border-t border-white/[0.06] cv-auto"
     >
-      <div className="container mx-auto px-6 lg:px-16">
+      <div className="container mx-auto px-5 sm:px-6 lg:px-16">
         <div
           data-reveal
-          className="reveal grid lg:grid-cols-12 gap-6 items-end mb-14"
+          className="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8 sm:mb-12"
         >
-          <div className="lg:col-span-7">
-            <p className="font-mono text-xs text-neutral-400 tracking-widest uppercase mb-3">
-              04 / Selected Work
+          <div>
+            <p className="font-mono text-xs text-neutral-400 uppercase tracking-wider mb-2">
+              Selected Work
             </p>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
               Projects
             </h2>
           </div>
-          <p className="lg:col-span-5 text-sm text-neutral-400 leading-relaxed lg:text-right">
-            Production enterprise, SaaS, live-commerce, and fulfillment systems
-            engineered for reliability and scale.
+          <p className="text-xs sm:text-sm text-neutral-400 sm:text-right max-w-sm">
+            ERP, SaaS, live-commerce, and fulfillment builds.{" "}
+            <span className="lg:hidden text-neutral-500">Swipe cards →</span>
           </p>
         </div>
 
-        {/* Balanced 1 + 3 Swiss Architectural Grid */}
-        <div className="grid lg:grid-cols-12 gap-px bg-white/[0.08] border border-white/[0.08]">
+        {/* Horizontal snap-scroll on mobile/tablet, 1 + 3 card grid on desktop */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-5 px-5 pb-2 no-scrollbar lg:mx-0 lg:px-0 lg:pb-0 lg:grid lg:grid-cols-12 lg:gap-4">
           {projects.map((project, index) => {
             const isLead = index === 0;
             return (
               <article
                 key={project.id}
                 data-reveal
-                data-reveal-delay={String(index * 70)}
-                className={`reveal group bg-[#070707] hover:bg-[#0b0b0b] transition-colors duration-200 flex flex-col justify-between ${
+                data-reveal-delay={String(index * 60)}
+                className={`reveal shrink-0 w-[86vw] max-w-[360px] sm:w-[68vw] sm:max-w-[440px] lg:w-auto lg:max-w-none snap-start group rounded-xl bg-[#0b0b0b] border border-white/[0.07] hover:border-white/[0.16] transition-colors duration-200 overflow-hidden flex flex-col justify-between ${
                   isLead ? "lg:col-span-12 lg:grid lg:grid-cols-12" : "lg:col-span-4"
                 }`}
               >
-                {/* Project Screenshot or Architectural Schematic */}
+                {/* Project Screenshot or Schematic */}
                 <div
-                  className={`relative overflow-hidden bg-[#0a0a0a] border-b border-white/[0.08] ${
+                  className={`relative overflow-hidden bg-[#101010] ${
                     isLead
-                      ? "lg:col-span-6 lg:border-b-0 lg:border-r h-60 sm:h-72 lg:h-full min-h-[290px]"
-                      : "h-48"
+                      ? "lg:col-span-6 h-44 sm:h-52 lg:h-full lg:min-h-[280px]"
+                      : "h-44"
                   }`}
                 >
                   {project.image ? (
@@ -172,44 +172,40 @@ export default function Projects() {
                       fill
                       sizes={
                         isLead
-                          ? "(max-width: 1024px) 100vw, 50vw"
-                          : "(max-width: 1024px) 100vw, 33vw"
+                          ? "(max-width: 1024px) 86vw, 50vw"
+                          : "(max-width: 1024px) 86vw, 33vw"
                       }
                       quality={85}
                       className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                     />
                   ) : (
-                    <div className="w-full h-full p-5 flex items-center justify-center bg-arch-grid">
+                    <div className="w-full h-full p-4 flex items-center justify-center">
                       <ProjectSchematic variant={project.schematic} />
                     </div>
                   )}
-
-                  <span className="absolute top-4 left-4 font-mono text-[11px] text-neutral-300 tabular-nums bg-[#050505]/90 px-2 py-0.5 border border-white/[0.1]">
-                    {project.index}
-                  </span>
                 </div>
 
-                {/* Project Summary & Actions */}
+                {/* Summary & Actions */}
                 <div
-                  className={`p-7 lg:p-8 flex flex-col justify-between ${
-                    isLead ? "lg:col-span-6 lg:p-10" : ""
+                  className={`p-5 sm:p-6 flex flex-col justify-between flex-1 ${
+                    isLead ? "lg:col-span-6 lg:p-8" : ""
                   }`}
                 >
                   <div>
-                    <p className="font-mono text-[11px] uppercase tracking-widest text-neutral-400 mb-2">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-neutral-400 mb-1.5">
                       {project.category}
                     </p>
-                    <h3 className="text-xl lg:text-2xl font-semibold text-white tracking-tight mb-3">
+                    <h3 className="text-lg sm:text-xl font-semibold text-white tracking-tight mb-2">
                       {project.title}
                     </h3>
-                    <p className="text-sm text-neutral-400 leading-relaxed mb-6">
+                    <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed mb-4 line-clamp-3 lg:line-clamp-none">
                       {project.description}
                     </p>
 
                     {/* Monospace inline stack (zero pill badges) */}
-                    <div className="font-mono text-xs text-neutral-300 mb-6 flex flex-wrap gap-x-2.5 gap-y-1">
-                      {project.technologies.map((tech, i) => (
-                        <span key={tech} className="inline-flex items-center gap-2.5">
+                    <div className="font-mono text-[11px] text-neutral-300 mb-5 flex flex-wrap gap-x-2 gap-y-1">
+                      {project.technologies.slice(0, 4).map((tech, i) => (
+                        <span key={tech} className="inline-flex items-center gap-2">
                           {i > 0 && (
                             <span aria-hidden="true" className="text-white/20">
                               /
@@ -222,7 +218,7 @@ export default function Projects() {
                   </div>
 
                   {/* Actions */}
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-white/[0.06]">
+                  <div className="flex items-center justify-between gap-3 pt-4 border-t border-white/[0.06]">
                     <div className="flex items-center gap-4">
                       {project.github ? (
                         <a
@@ -230,7 +226,7 @@ export default function Projects() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`View ${project.title} on GitHub`}
-                          className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-300 hover:text-white transition-colors"
+                          className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-300 hover:text-white transition-colors py-1"
                         >
                           <Github size={14} />
                           <span>{project.githubLabel ?? "Code"}</span>
@@ -248,10 +244,10 @@ export default function Projects() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Open ${project.title} live demo`}
-                          className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-300 hover:text-white transition-colors"
+                          className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-300 hover:text-white transition-colors py-1"
                         >
                           <ExternalLink size={14} />
-                          <span>Live Demo</span>
+                          <span>Live</span>
                         </a>
                       )}
                     </div>
@@ -260,9 +256,9 @@ export default function Projects() {
                       type="button"
                       onClick={(e) => openModal(project, e.currentTarget)}
                       aria-label={`Inspect ${project.title} architecture and screenshots`}
-                      className="inline-flex items-center gap-1.5 text-xs font-mono text-white border border-white/[0.15] hover:bg-white hover:text-black px-3 py-1.5 rounded-md transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono text-white bg-[#161616] border border-white/[0.12] hover:bg-white hover:text-black px-3 py-1.5 min-h-[36px] rounded-lg transition-colors"
                     >
-                      <span>{project.gallery?.length ? "Screens & Specs" : "Inspect"}</span>
+                      <span>{project.gallery?.length ? "Screens & Specs" : "Details"}</span>
                       <Maximize2 size={12} />
                     </button>
                   </div>
@@ -279,37 +275,37 @@ export default function Projects() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
-          className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/80"
+          className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-4 bg-black/80"
           onClick={() => setSelected(null)}
         >
           <div
-            className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-[#0b0b0b] border border-white/[0.15] rounded-xl shadow-2xl panel-enter"
+            className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-[#0b0b0b] border border-white/[0.15] rounded-t-2xl sm:rounded-xl shadow-2xl panel-enter"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-[#0b0b0b] border-b border-white/[0.08]">
-              <span className="font-mono text-xs text-neutral-400 uppercase tracking-widest">
-                {selected.index} / {selected.category}
+            <div className="sticky top-0 z-10 flex items-center justify-between px-5 sm:px-6 py-4 bg-[#0b0b0b] border-b border-white/[0.08]">
+              <span className="font-mono text-xs text-neutral-400 uppercase tracking-wider">
+                {selected.category}
               </span>
               <button
                 ref={closeBtnRef}
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Close project details"
-                className="p-1.5 text-neutral-400 hover:text-white border border-white/[0.1] rounded-md transition-colors"
+                className="p-2 text-neutral-400 hover:text-white border border-white/[0.1] rounded-lg transition-colors"
               >
                 <X size={16} />
               </button>
             </div>
 
-            <div className="p-6 sm:p-8 space-y-6">
+            <div className="p-5 sm:p-8 space-y-5">
               {selected.gallery && selected.gallery.length > 0 && (
                 <div className="space-y-3">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden border border-white/[0.1] bg-[#070707]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#070707]">
                     <Image
                       src={selected.gallery[activeShotIndex].src}
                       alt={`${selected.title} — ${selected.gallery[activeShotIndex].label}`}
                       fill
-                      sizes="(max-width: 768px) 92vw, 620px"
+                      sizes="(max-width: 768px) 95vw, 620px"
                       quality={85}
                       className="object-cover object-top"
                     />
@@ -317,7 +313,7 @@ export default function Projects() {
                   <div
                     role="tablist"
                     aria-label="Project screenshots"
-                    className="flex flex-wrap border border-white/[0.1] bg-[#070707]"
+                    className="flex flex-wrap rounded-lg border border-white/[0.1] bg-[#070707] overflow-hidden w-fit"
                   >
                     {selected.gallery.map((shot, idx) => (
                       <button
@@ -342,7 +338,7 @@ export default function Projects() {
               <div>
                 <h3
                   id="project-modal-title"
-                  className="text-2xl font-bold text-white tracking-tight mb-2"
+                  className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-2"
                 >
                   {selected.title}
                 </h3>
@@ -351,9 +347,9 @@ export default function Projects() {
                 </p>
               </div>
 
-              <div className="p-4 border border-white/[0.08] bg-[#070707]">
+              <div className="p-4 rounded-lg border border-white/[0.08] bg-[#070707]">
                 <p className="font-mono text-[10px] uppercase tracking-widest text-neutral-500 mb-1.5">
-                  Architecture Note
+                  Architecture
                 </p>
                 <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
                   {selected.architectureNote}
@@ -361,14 +357,14 @@ export default function Projects() {
               </div>
 
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-widest text-neutral-500 mb-3">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-neutral-500 mb-2.5">
                   Key Capabilities
                 </p>
                 <ul className="space-y-2">
                   {selected.features.map((feature) => (
                     <li
                       key={feature}
-                      className="flex items-center gap-2.5 text-sm text-neutral-300"
+                      className="flex items-center gap-2.5 text-xs sm:text-sm text-neutral-300"
                     >
                       <ArrowRight size={13} className="text-white/50 shrink-0" />
                       <span>{feature}</span>
@@ -387,13 +383,13 @@ export default function Projects() {
                       href={selected.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium px-4 py-2 rounded-md border border-white/[0.15] text-white hover:bg-white hover:text-black transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium px-4 py-2 rounded-lg border border-white/[0.15] text-white hover:bg-white hover:text-black transition-colors"
                     >
                       <Github size={14} />
                       <span>{selected.githubLabel ?? "GitHub"}</span>
                     </a>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-neutral-500 border border-white/[0.08] px-3 py-1.5 rounded-md">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-neutral-500 border border-white/[0.08] px-3 py-1.5 rounded-lg">
                       <Lock size={12} />
                       <span>Private Repository</span>
                     </span>
@@ -403,7 +399,7 @@ export default function Projects() {
                       href={selected.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium px-4 py-2 rounded-md bg-white text-black hover:bg-neutral-200 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium px-4 py-2 rounded-lg bg-white text-black hover:bg-neutral-200 transition-colors"
                     >
                       <ExternalLink size={14} />
                       <span>Live Demo</span>

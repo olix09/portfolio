@@ -155,6 +155,16 @@ html {
   contain-intrinsic-size: 1px 640px;
 }
 
+/* Hide scrollbar cleanly for mobile horizontal snap carousels */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;

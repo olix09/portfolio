@@ -39,7 +39,7 @@ export function RevealObserver() {
           }
         }
       },
-      { rootMargin: "0px 0px -60px 0px", threshold: 0.08 }
+      { rootMargin: "0px 0px -40px 0px", threshold: 0.06 }
     );
 
     for (const el of elements) {
@@ -67,7 +67,8 @@ export function ScrollProgress() {
       rafId = 0;
       const doc = document.documentElement;
       const maxScroll = doc.scrollHeight - window.innerHeight;
-      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      const progress =
+        maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
       bar.style.transform = `scaleX(${progress})`;
     };
 
@@ -98,95 +99,6 @@ export function ScrollProgress() {
         className="h-full w-full origin-left bg-white/60"
         style={{ transform: "scaleX(0)" }}
       />
-    </div>
-  );
-}
-
-/**
- * Subtle monochrome architectural crosshair that tracks pointer coordinates
- * on fine-pointer desktops via GPU translate3d() with zero React re-renders.
- */
-export function HeroCrosshair() {
-  const hLineRef = useRef<HTMLDivElement>(null);
-  const vLineRef = useRef<HTMLDivElement>(null);
-  const coordsRef = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const finePointer = window.matchMedia("(pointer: fine)").matches;
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (!finePointer || reducedMotion) return;
-
-    const section = document.getElementById("home");
-    if (!section) return;
-
-    let rafId = 0;
-    let clientX = 0;
-    let clientY = 0;
-
-    const render = () => {
-      rafId = 0;
-      const rect = section.getBoundingClientRect();
-      const x = Math.round(clientX - rect.left);
-      const y = Math.round(clientY - rect.top);
-      if (x < 0 || y < 0 || x > rect.width || y > rect.height) return;
-
-      if (hLineRef.current) {
-        hLineRef.current.style.transform = `translate3d(0, ${y}px, 0)`;
-        hLineRef.current.style.opacity = "1";
-      }
-      if (vLineRef.current) {
-        vLineRef.current.style.transform = `translate3d(${x}px, 0, 0)`;
-        vLineRef.current.style.opacity = "1";
-      }
-      if (coordsRef.current) {
-        coordsRef.current.textContent = `X:${String(x).padStart(4, "0")} Y:${String(y).padStart(4, "0")}`;
-      }
-    };
-
-    const onMove = (e: PointerEvent) => {
-      clientX = e.clientX;
-      clientY = e.clientY;
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(render);
-      }
-    };
-
-    const onLeave = () => {
-      if (hLineRef.current) hLineRef.current.style.opacity = "0";
-      if (vLineRef.current) vLineRef.current.style.opacity = "0";
-    };
-
-    section.addEventListener("pointermove", onMove, { passive: true });
-    section.addEventListener("pointerleave", onLeave, { passive: true });
-
-    return () => {
-      section.removeEventListener("pointermove", onMove);
-      section.removeEventListener("pointerleave", onLeave);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, []);
-
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden hidden lg:block"
-    >
-      <div
-        ref={hLineRef}
-        className="absolute top-0 left-0 right-0 h-px bg-white/[0.045] opacity-0 transition-opacity duration-300"
-      />
-      <div
-        ref={vLineRef}
-        className="absolute top-0 bottom-0 left-0 w-px bg-white/[0.045] opacity-0 transition-opacity duration-300"
-      />
-      <span
-        ref={coordsRef}
-        className="absolute bottom-6 right-16 font-mono text-[10px] tracking-widest text-white/30 tabular-nums select-none"
-      >
-        X:0000 Y:0000
-      </span>
     </div>
   );
 }
