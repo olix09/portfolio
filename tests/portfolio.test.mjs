@@ -306,4 +306,11 @@ test("Mobile & Casual Polish: borderless hero portrait, compact mobile padding, 
     /snap-x/,
     "Projects.tsx must use horizontal snap scrolling on mobile to prevent long vertical scroll"
   );
+
+  const navbar = readSrc("src/components/portfolio/Navbar.tsx");
+  assert.doesNotMatch(
+    navbar,
+    /Jump to section|paletteOpen/,
+    "Navbar.tsx must not render the quick-jump command palette"
+  );
 });
