@@ -261,3 +261,19 @@ test("Portfolio Data: real CV, email, projects (Epitexe ERP, Epitexe SaaS, Omnis
   assert.equal(projects[2].github, "https://github.com/olix09/omnisale");
   assert.ok(projects[3].github && projects[3].github.startsWith("https://github.com/olix09"));
 });
+
+test("Database & Env Security: Prisma uses hosted postgresql and .gitignore blocks all .env secret files", () => {
+  const schema = readSrc("prisma/schema.prisma");
+  assert.match(schema, /provider\s*=\s*"postgresql"/, "Prisma schema must target postgresql");
+
+  const gitignore = readSrc(".gitignore");
+  assert.match(gitignore, /^\.env\*$/m, ".gitignore must ignore .env* secret files");
+  assert.match(gitignore, /^!\.env\.example$/m, ".gitignore must keep .env.example tracked");
+
+  const dbTs = readSrc("src/lib/db.ts");
+  assert.doesNotMatch(
+    dbTs,
+    /log:\s*\[\s*['"]query['"]\s*\]/,
+    "Prisma client must not unconditionally log SQL queries in production"
+  );
+});

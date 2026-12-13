@@ -1,5 +1,14 @@
 import { NextResponse } from "next/server";
+import { db } from "@/lib/db";
 
 export async function GET() {
-  return NextResponse.json({ message: "Hello, world!" });
+  try {
+    await db.$queryRaw`SELECT 1`;
+    return NextResponse.json({ ok: true, database: "connected" }, { status: 200 });
+  } catch {
+    return NextResponse.json(
+      { ok: false, database: "unavailable" },
+      { status: 503 }
+    );
+  }
 }

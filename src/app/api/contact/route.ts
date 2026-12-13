@@ -53,8 +53,14 @@ export async function POST(request: NextRequest) {
       data: { name, email, subject, message },
     });
   } catch (err) {
-    // Keep contact submission functional even if local SQLite schema hasn't synced yet.
-    console.warn("ContactMessage DB write skipped:", err instanceof Error ? err.message : "unknown");
+    console.error(
+      "ContactMessage DB write failed:",
+      err instanceof Error ? err.message : "unknown"
+    );
+    return NextResponse.json(
+      { error: "Unable to send message right now. Please try again later." },
+      { status: 500 }
+    );
   }
 
   return NextResponse.json(

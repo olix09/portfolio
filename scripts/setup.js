@@ -4,54 +4,42 @@ const { execSync } = require('child_process');
 
 const root = path.resolve(__dirname, '..');
 
-// Step 1: Create .env from .env.example if .env doesn't exist
+// Step 1: Create .env from .env.example if neither .env nor .env.local exists locally
 const envPath = path.join(root, '.env');
+const envLocalPath = path.join(root, '.env.local');
 const envExamplePath = path.join(root, '.env.example');
 
-if (!fs.existsSync(envPath)) {
+if (!process.env.VERCEL && !fs.existsSync(envPath) && !fs.existsSync(envLocalPath)) {
   if (fs.existsSync(envExamplePath)) {
     fs.copyFileSync(envExamplePath, envPath);
     console.log('Created .env from .env.example');
-  } else {
-    // Fallback: create a minimal .env
-    fs.writeFileSync(envPath, 'DATABASE_URL="file:./db/custom.db"\n');
-    console.log('Created .env with defaults');
   }
 }
 
-// Step 2: Ensure db/ directory exists
-const dbDir = path.join(root, 'db');
-if (!fs.existsSync(dbDir)) {
-  fs.mkdirSync(dbDir, { recursive: true });
-  console.log('Created db/ directory');
+// Step 2: Always generate Prisma Client
+try {
+  execSync('npx prisma generate', { cwd: root, stdio: 'pipe' });
+  console.log('Prisma client generated');
+} catch (err) {
+  console.log('Prisma generate note:', err.message);
 }
 
-// Step 3: On Vercel build containers, generate Prisma client without touching SQLite
-if (process.env.VERCEL) {
-  try {
-    execSync('npx prisma generate', { cwd: root, stdio: 'inherit' });
-    console.log('Prisma client generated for Vercel');
-  } catch (err) {
-    console.log('Prisma generate note:', err.message);
-  }
-} else {
-  // Run prisma db push to set up the local SQLite database
+// Step 3: Push schema locally only if a real postgres DATABASE_URL is configured (skip on Vercel build)
+if (!process.env.VERCEL && process.env.DATABASE_URL && process.env.DATABASE_URL.startsWith('postgres')) {
   try {
     execSync('npx prisma db push --accept-data-loss 2>&1', {
       cwd: root,
       stdio: 'pipe',
     });
-    console.log('Database ready');
+    console.log('Database schema synced');
   } catch (err) {
-    // Prisma output is in stderr for this command — check if it's just a warning
     const output = (err.stdout || '') + (err.stderr || '');
-    // db push outputs to stderr even on success in some versions
     if (output.includes('The database is already in sync') || output.includes('Your database is now in sync')) {
-      console.log('Database ready');
+      console.log('Database schema synced');
     } else {
-      console.log('Database setup note: ' + output.split('\n').pop().trim());
+      console.log('Database setup note:', output.split('\n').pop().trim());
     }
   }
 }
 
-console.log('\nSetup complete! Run npm run dev to start.');
+console.log('\nSetup complete!');
